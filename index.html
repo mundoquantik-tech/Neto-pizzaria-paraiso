@@ -318,4 +318,283 @@
                 { id: 'p39-1', nome: 'Botucatuense', desc: 'Calabresa moída e requeijão.', preco: 39.90, destaque: 'Mais Pedida' },
                 { id: 'p39-2', nome: 'Toscaninha', desc: 'Calabresa moída e mussarela.', preco: 39.90 },
                 { id: 'p39-3', nome: 'Lombo', desc: 'Lombo, cebola e mussarela.', preco: 39.90 },
-                { id
+                { id: 'p39-4', nome: 'Calabresa', desc: 'Calabresa e cebola.', preco: 39.90 },
+                { id: 'p39-5', nome: 'Portuguesa', desc: 'Presunto, mussarela, cebola e ovos.', preco: 39.90 },
+                { id: 'p39-6', nome: 'Palmito', desc: 'Palmito, ervilha e mussarela.', preco: 39.90 },
+                { id: 'p39-7', nome: 'Baiana', desc: 'Calabresa moída, ovo, pimenta, cebola e parmesão.', preco: 39.90, destaque: 'Sucesso' },
+                { id: 'p39-8', nome: 'Brócolis', desc: 'Mussarela, brócolis e alho frito.', preco: 39.90 },
+                { id: 'p39-9', nome: 'Escarola', desc: 'Mussarela e escarola.', preco: 39.90 }
+            ],
+            pizzas49: [
+                { id: 'p49-1', nome: 'Atum', desc: 'Atum e cebola.', preco: 49.90 },
+                { id: 'p49-2', nome: 'Bacon', desc: 'Bacon, tomate e mussarela.', preco: 49.90 },
+                { id: 'p49-3', nome: 'Mista', desc: 'Presunto, mussarela, ervilha e tomate.', preco: 49.90 },
+                { id: 'p49-4', nome: 'Frango com Requeijão', desc: 'Frango, requeijão e cebola.', preco: 49.90 },
+                { id: 'p49-5', nome: 'Baiacatu', desc: 'Calabresa, palmito, cebola e requeijão.', preco: 49.90 },
+                { id: 'p49-6', nome: 'Bauru', desc: 'Mussarela, presunto e tomate.', preco: 49.90 },
+                { id: 'p49-7', nome: 'Marguerita', desc: 'Mussarela, tomate e parmesão.', preco: 49.90 },
+                { id: 'p49-8', nome: 'Frango Cheddar', desc: 'Frango, cheddar e bacon.', preco: 49.90 },
+                { id: 'p49-9', nome: 'Dois Queijos', desc: 'Mussarela + requeijão.', preco: 49.90 },
+                { id: 'p49-10', nome: 'Dois Amores', desc: 'Chocolate branco e ao leite.', preco: 49.90, doce: true }
+            ],
+            esfirras: [
+                {
+                    id: 'esf-20',
+                    nome: '20 Esfirras — Combo Tradicional',
+                    desc: 'Sabores: Carne, Queijo, Calabresa e Frango com requeijão.',
+                    preco: 49.90,
+                    img: 'https://images.unsplash.com/photo-1628840042765-356cda07504e?auto=format&fit=crop&w=500&q=80',
+                    tag: '20 Esfirras'
+                },
+                {
+                    id: 'esf-ind',
+                    nome: 'Combo Individual',
+                    desc: '4 esfirras salgadas + 1 esfirra doce + 1 refrigerante lata.',
+                    preco: 24.90,
+                    img: 'https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=500&q=80',
+                    tag: 'Individual'
+                },
+                {
+                    id: 'esf-casal',
+                    nome: 'Combo Casal',
+                    desc: '8 esfirras salgadas + 2 esfirras doces + 1 refrigerante 600ml.',
+                    preco: 44.90,
+                    img: 'https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=500&q=80',
+                    tag: 'Casal'
+                },
+                {
+                    id: 'esf-esp',
+                    nome: 'Combo Especial',
+                    desc: 'Escolha 20 esfirras de 2 sabores cada.',
+                    preco: 74.90,
+                    img: 'https://images.unsplash.com/photo-1590947132387-155cc02f3212?auto=format&fit=crop&w=500&q=80',
+                    tag: 'Especial'
+                }
+            ],
+            brotos: [
+                { id: 'br-1', nome: 'Broto Doce Brigadeiro', desc: 'Na compra de pizza grande (1 por pizza grande).', preco: 9.90 },
+                { id: 'br-2', nome: 'Broto Doce Dois Amores', desc: 'Na compra de pizza grande (1 por pizza grande).', preco: 9.90 },
+                { id: 'br-3', nome: 'Broto Doce Banana Nevada', desc: 'Na compra de pizza grande (1 por pizza grande).', preco: 9.90 }
+            ]
+        };
+
+        let carrinho = [];
+        let tipoEntrega = 'Delivery';
+
+        function formatarMoeda(valor) {
+            return valor.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+        }
+
+        function mostrarAviso(texto) {
+            const toast = document.getElementById('toast-aviso');
+            document.getElementById('toast-texto').innerText = texto;
+            toast.classList.remove('hidden');
+            setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 2500);
+        }
+
+        function criarCardPizza(pizza, corPreco) {
+            return `
+                <div class="bg-white rounded-2xl p-4 border border-stone-200 shadow-sm hover:border-paraiso-red/50 transition flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-start justify-between gap-2">
+                            <h3 class="font-bold text-stone-900 text-base">${pizza.nome}</h3>
+                            ${pizza.destaque ? `<span class="bg-amber-100 text-amber-800 text-[10px] font-extrabold px-2 py-0.5 rounded-full uppercase shrink-0">${pizza.destaque}</span>` : ''}
+                            ${pizza.doce ? `<span class="bg-pink-100 text-pink-800 text-[10px] font-extrabold px-2 py-0.5 rounded-full uppercase shrink-0">Doce</span>` : ''}
+                        </div>
+                        <p class="text-xs text-stone-500 mt-1 leading-relaxed">${pizza.desc}</p>
+                    </div>
+                    <div class="flex items-center justify-between mt-4 pt-3 border-t border-stone-100">
+                        <span class="font-display font-bold text-xl ${corPreco}">${formatarMoeda(pizza.preco)}</span>
+                        <button onclick="adicionarItem('${pizza.id}', '${pizza.nome}', ${pizza.preco})" class="bg-stone-900 hover:bg-paraiso-red text-white text-xs font-bold px-3.5 py-2 rounded-xl transition flex items-center gap-1 active:scale-95">
+                            <i data-lucide="plus" class="w-3.5 h-3.5"></i> Adicionar
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderizarCardapio() {
+            document.getElementById('lista-pizzas-39').innerHTML = PRODUTOS.pizzas39.map(p => criarCardPizza(p, 'text-paraiso-red')).join('');
+            document.getElementById('lista-pizzas-49').innerHTML = PRODUTOS.pizzas49.map(p => criarCardPizza(p, 'text-paraiso-red')).join('');
+
+            document.getElementById('lista-esfirras').innerHTML = PRODUTOS.esfirras.map(item => `
+                <div class="bg-white rounded-2xl overflow-hidden border border-stone-200 shadow-sm flex flex-col sm:flex-row">
+                    <img src="${item.img}" alt="${item.nome}" class="w-full sm:w-36 h-40 sm:h-auto object-cover bg-stone-200">
+                    <div class="p-4 flex-1 flex flex-col justify-between">
+                        <div>
+                            <span class="inline-block bg-green-100 text-paraiso-green text-[10px] font-extrabold px-2 py-0.5 rounded-md uppercase mb-1">${item.tag}</span>
+                            <h3 class="font-bold text-stone-900 text-lg">${item.nome}</h3>
+                            <p class="text-xs text-stone-500 mt-1">${item.desc}</p>
+                        </div>
+                        <div class="flex items-center justify-between mt-4 pt-3 border-t border-stone-100">
+                            <span class="font-display font-bold text-2xl text-paraiso-green">${formatarMoeda(item.preco)}</span>
+                            <button onclick="adicionarItem('${item.id}', '${item.nome}', ${item.preco})" class="bg-paraiso-green hover:bg-green-800 text-white text-xs font-bold px-4 py-2.5 rounded-xl transition flex items-center gap-1 active:scale-95">
+                                <i data-lucide="plus" class="w-4 h-4"></i> Adicionar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+
+            document.getElementById('lista-brotos').innerHTML = PRODUTOS.brotos.map(broto => `
+                <div class="bg-white rounded-2xl p-4 border border-stone-200 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <h3 class="font-bold text-stone-900 text-sm">${broto.nome}</h3>
+                        <p class="text-xs text-stone-500 mt-0.5">${broto.desc}</p>
+                    </div>
+                    <div class="flex items-center justify-between mt-3 pt-2 border-t border-stone-100">
+                        <span class="font-display font-bold text-lg text-paraiso-red">${formatarMoeda(broto.preco)}</span>
+                        <button onclick="adicionarItem('${broto.id}', '${broto.nome}', ${broto.preco})" class="bg-stone-100 hover:bg-stone-200 text-stone-800 text-xs font-bold px-3 py-1.5 rounded-lg transition">
+                            + Add
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+
+            lucide.createIcons();
+        }
+
+        function adicionarItem(id, nome, preco) {
+            const existente = carrinho.find(item => item.id === id);
+            if (existente) {
+                existente.qtd += 1;
+            } else {
+                carrinho.push({ id, nome, preco, qtd: 1 });
+            }
+            atualizarCarrinhoUI();
+            mostrarAviso(`✅ ${nome} adicionado!`);
+        }
+
+        function alterarQuantidade(id, delta) {
+            const index = carrinho.findIndex(item => item.id === id);
+            if (index > -1) {
+                carrinho[index].qtd += delta;
+                if (carrinho[index].qtd <= 0) {
+                    carrinho.splice(index, 1);
+                }
+            }
+            atualizarCarrinhoUI();
+        }
+
+        function atualizarCarrinhoUI() {
+            const totalQtd = carrinho.reduce((acc, item) => acc + item.qtd, 0);
+            const totalValor = carrinho.reduce((acc, item) => acc + (item.preco * item.qtd), 0);
+
+            document.getElementById('badge-carrinho').innerText = totalQtd;
+            document.getElementById('flutuante-qtd').innerText = totalQtd;
+            document.getElementById('flutuante-total').innerText = formatarMoeda(totalValor);
+            document.getElementById('modal-total').innerText = formatarMoeda(totalValor);
+
+            const barra = document.getElementById('barra-flutuante');
+            if (totalQtd > 0) {
+                barra.classList.remove('hidden');
+            } else {
+                barra.classList.add('hidden');
+            }
+
+            const listaItens = document.getElementById('itens-carrinho');
+            if (carrinho.length === 0) {
+                listaItens.innerHTML = `<p class="text-center text-stone-400 text-sm py-6">Seu carrinho está vazio. Escolha uma pizza deliciosa!</p>`;
+            } else {
+                listaItens.innerHTML = carrinho.map(item => `
+                    <div class="flex items-center justify-between bg-stone-50 p-3 rounded-xl border border-stone-200">
+                        <div class="pr-2">
+                            <p class="font-bold text-sm text-stone-900">${item.nome}</p>
+                            <p class="text-xs text-paraiso-red font-semibold">${formatarMoeda(item.preco * item.qtd)}</p>
+                        </div>
+                        <div class="flex items-center gap-2 bg-white border border-stone-300 rounded-lg p-1">
+                            <button onclick="alterarQuantidade('${item.id}', -1)" class="w-6 h-6 flex items-center justify-center text-stone-600 font-bold hover:bg-stone-100 rounded">-</button>
+                            <span class="text-xs font-extrabold w-5 text-center">${item.qtd}</span>
+                            <button onclick="alterarQuantidade('${item.id}', 1)" class="w-6 h-6 flex items-center justify-center text-paraiso-green font-bold hover:bg-stone-100 rounded">+</button>
+                        </div>
+                    </div>
+                `).join('');
+            }
+        }
+
+        function abrirCarrinho() {
+            atualizarCarrinhoUI();
+            document.getElementById('modal-carrinho').classList.remove('hidden');
+        }
+
+        function fecharCarrinho() {
+            document.getElementById('modal-carrinho').classList.add('hidden');
+        }
+
+        function selecionarTipoEntrega(tipo) {
+            tipoEntrega = tipo;
+            const btnDel = document.getElementById('btn-delivery');
+            const btnRet = document.getElementById('btn-retirada');
+            const campoEnd = document.getElementById('campo-endereco');
+
+            if (tipo === 'Delivery') {
+                btnDel.className = 'py-2.5 px-3 rounded-xl border-2 border-paraiso-red bg-red-50 text-paraiso-red font-bold text-xs flex items-center justify-center gap-1.5';
+                btnRet.className = 'py-2.5 px-3 rounded-xl border border-stone-300 bg-white text-stone-600 font-semibold text-xs flex items-center justify-center gap-1.5';
+                campoEnd.classList.remove('hidden');
+            } else {
+                btnRet.className = 'py-2.5 px-3 rounded-xl border-2 border-paraiso-green bg-green-50 text-paraiso-green font-bold text-xs flex items-center justify-center gap-1.5';
+                btnDel.className = 'py-2.5 px-3 rounded-xl border border-stone-300 bg-white text-stone-600 font-semibold text-xs flex items-center justify-center gap-1.5';
+                campoEnd.classList.add('hidden');
+            }
+        }
+
+        function enviarPedidoWhatsApp() {
+            if (carrinho.length === 0) {
+                mostrarAviso('⚠️ Adicione pelo menos 1 item ao pedido!');
+                return;
+            }
+
+            const nome = document.getElementById('cliente-nome').value.trim();
+            const endereco = document.getElementById('cliente-endereco').value.trim();
+            const pagamento = document.getElementById('cliente-pagamento').value;
+            const obs = document.getElementById('cliente-obs').value.trim();
+
+            if (!nome) {
+                mostrarAviso('⚠️ Por favor, informe seu nome.');
+                return;
+            }
+            if (tipoEntrega === 'Delivery' && !endereco) {
+                mostrarAviso('⚠️ Informe o endereço para entrega.');
+                return;
+            }
+
+            let texto = `🍕 *NOVO PEDIDO - ${CONFIG_PIZZARIA.nome.toUpperCase()}*\n`;
+            texto += `------------------------------\n`;
+            texto += `*Cliente:* ${nome}\n`;
+            texto += `*Modalidade:* ${tipoEntrega}\n`;
+            if (tipoEntrega === 'Delivery') {
+                texto += `*Endereço:* ${endereco}\n`;
+            }
+            texto += `------------------------------\n`;
+            texto += `*ITENS DO PEDIDO:*\n`;
+
+            let total = 0;
+            carrinho.forEach(item => {
+                const sub = item.preco * item.qtd;
+                total += sub;
+                texto += `• ${item.qtd}x ${item.nome} (${formatarMoeda(sub)})\n`;
+            });
+
+            texto += `------------------------------\n`;
+            texto += `*Subtotal:* ${formatarMoeda(total)}\n`;
+            if (tipoEntrega === 'Delivery') {
+                texto += `_(Consultar taxa de entrega para o bairro)_\n`;
+            }
+            texto += `*Pagamento:* ${pagamento}\n`;
+            if (obs) {
+                texto += `*Observações:* ${obs}\n`;
+            }
+
+            const url = `https://wa.me/${CONFIG_PIZZARIA.whatsapp}?text=${encodeURIComponent(texto)}`;
+            window.open(url, '_blank');
+        }
+
+        window.onload = function() {
+            renderizarCardapio();
+            atualizarCarrinhoUI();
+        };
+    </script>
+</body>
+</html> 
