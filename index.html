@@ -1,0 +1,591 @@
+```html
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neto Pizzaria Paraíso | Forno a Lenha desde 2001 - Botucatu</title>
+    <!-- Carregando Tailwind CSS para estilização moderna e responsiva -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Carregando fonte Inter e Oswald para títulos de destaque -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Oswald:wght@600;700&display=swap" rel="stylesheet">
+    <!-- Ícones Lucide -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Oswald', 'sans-serif'],
+                    },
+                    colors: {
+                        paraiso: {
+                            red: '#B91C1C',      // Vermelho tradicional
+                            darkred: '#7F1D1D',  // Vermelho escuro forno
+                            green: '#15803D',    // Verde folha/manjericão do logo
+                            yellow: '#FACC15',   // Amarelo queijo/promoção
+                            cream: '#FEFCE8',    // Fundo claro aconchegante
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Ajustes sutis para barra de rolagem e animações */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="bg-stone-50 text-stone-800 font-sans antialiased pb-24">
+
+    <!-- CONFIGURAÇÃO RÁPIDA (TROQUE O NÚMERO DO WHATSAPP AQUI QUANDO ENTREGAR AO SEU AMIGO) -->
+    <script>
+        // Formato: 55 + DDD + Número (apenas números). Exemplo: 5514999999999
+        const CONFIG_PIZZARIA = {
+            nome: "Neto Pizzaria Paraíso",
+            whatsapp: "5514999999999", // <-- ALTERAR PARA O WHATSAPP DO NETO AQUI
+            telefone1: "(14) 3815-4314",
+            telefone2: "(14) 3813-2373",
+            cidade: "Botucatu - SP",
+            taxaEntregaPadrao: 5.00 // Valor ilustrativo, pode ser ajustado
+        };
+    </script>
+
+    <!-- CABEÇALHO / NAVBAR -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-stone-200 shadow-sm">
+        <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <!-- Logo estilizado em SVG inspirado no panfleto da Paraíso -->
+                <div class="w-11 h-11 rounded-full bg-paraiso-green flex items-center justify-center text-paraiso-yellow font-display font-bold text-xl shadow-md border-2 border-paraiso-yellow">
+                    🍕
+                </div>
+                <div>
+                    <h1 class="font-display font-bold text-xl tracking-wide text-paraiso-green leading-none">
+                        NETO PIZZARIA <span class="text-paraiso-red">PARAÍSO</span>
+                    </h1>
+                    <p class="text-xs text-stone-500 font-medium mt-0.5">Forno a Lenha • Tradição desde 2001</p>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-2">
+                <a href="#promocoes" class="hidden sm:inline-block text-sm font-semibold text-stone-600 hover:text-paraiso-red px-3 py-2 rounded-lg transition">Promoções</a>
+                <a href="#cardapio" class="hidden sm:inline-block text-sm font-semibold text-stone-600 hover:text-paraiso-red px-3 py-2 rounded-lg transition">Cardápio</a>
+                <button onclick="abrirCarrinho()" class="relative bg-paraiso-red hover:bg-paraiso-darkred text-white px-4 py-2.5 rounded-xl font-bold text-sm flex items-center gap-2 shadow-md transition active:scale-95">
+                    <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+                    <span>Pedido</span>
+                    <span id="badge-carrinho" class="bg-paraiso-yellow text-stone-900 text-xs font-extrabold px-2 py-0.5 rounded-full">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- BANNER PRINCIPAL (HERO) -->
+    <section class="relative bg-gradient-to-br from-stone-900 via-paraiso-darkred to-stone-900 text-white overflow-hidden">
+        <!-- Imagem de fundo ilustrativa de forno a lenha (pode substituir pela foto real do forno do Neto) -->
+        <div class="absolute inset-0 opacity-25 bg-[url('https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=1200&q=80')] bg-cover bg-center"></div>
+        
+        <div class="relative max-w-5xl mx-auto px-4 py-12 sm:py-16 flex flex-col md:flex-row items-center gap-8">
+            <div class="flex-1 text-center md:text-left">
+                <div class="inline-flex items-center gap-2 bg-paraiso-yellow/20 border border-paraiso-yellow/40 text-paraiso-yellow px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider mb-4">
+                    🔥 Assada no Forno a Lenha • Desde 2001
+                </div>
+                <h2 class="font-display text-4xl sm:text-5xl font-bold uppercase leading-tight mb-4">
+                    A Verdadeira Pizza de <span class="text-paraiso-yellow">Botucatu</span> Chegou na Sua Casa!
+                </h2>
+                <p class="text-stone-200 text-base sm:text-lg mb-6 max-w-xl">
+                    Massa artesanal, recheio generoso e aquele sabor inconfundível do forno a lenha. Escolha suas pizzas e esfirras e peça direto pelo WhatsApp!
+                </p>
+                <div class="flex flex-wrap justify-center md:justify-start gap-3">
+                    <a href="#promocoes" class="bg-paraiso-yellow hover:bg-yellow-300 text-stone-950 font-extrabold px-6 py-3.5 rounded-xl shadow-lg transition flex items-center gap-2 text-sm sm:text-base">
+                        <i data-lucide="flame" class="w-5 h-5 text-paraiso-red"></i>
+                        Ver Promoções do Dia
+                    </a>
+                    <a href="#info" class="bg-white/10 hover:bg-white/20 backdrop-blur-sm border border-white/20 text-white font-semibold px-5 py-3.5 rounded-xl transition flex items-center gap-2 text-sm sm:text-base">
+                        <i data-lucide="phone" class="w-4 h-4"></i>
+                        Telefones & Horários
+                    </a>
+                </div>
+            </div>
+
+            <!-- Cartão de Destaque Rápido -->
+            <div class="w-full max-w-sm bg-white text-stone-900 rounded-2xl p-5 shadow-2xl border-2 border-paraiso-yellow">
+                <div class="flex items-center justify-between border-b border-stone-100 pb-3 mb-3">
+                    <span class="bg-paraiso-red text-white text-xs font-extrabold px-2.5 py-1 rounded-lg uppercase">Oferta Relâmpago</span>
+                    <span class="text-xs font-semibold text-paraiso-green flex items-center gap-1">
+                        <span class="w-2 h-2 rounded-full bg-green-500 animate-ping"></span> Aberto para Pedidos
+                    </span>
+                </div>
+                <h3 class="font-display text-2xl font-bold text-stone-900">10 Sabores em Promoção</h3>
+                <p class="text-stone-500 text-sm mt-1">Pizzas grandes selecionadas com preço especial de balcão e delivery.</p>
+                <div class="my-4 bg-paraiso-cream border border-yellow-200 rounded-xl p-3 flex items-baseline justify-between">
+                    <span class="text-xs font-bold text-stone-600 uppercase">Por apenas</span>
+                    <div class="text-paraiso-red font-display font-bold text-3xl">R$ 39,90</div>
+                </div>
+                <a href="#promocoes" class="block w-full text-center bg-paraiso-green hover:bg-green-800 text-white font-bold py-3 rounded-xl transition shadow">
+                    Escolher Meu Sabor Agora
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- BARRA DE NAVEGAÇÃO RÁPIDA DE CATEGORIAS -->
+    <div class="sticky top-[68px] z-30 bg-stone-100/95 backdrop-blur border-b border-stone-200 py-2.5">
+        <div class="max-w-5xl mx-auto px-4 flex gap-2 overflow-x-auto no-scrollbar">
+            <a href="#promocoes" class="whitespace-nowrap bg-paraiso-red text-white px-4 py-1.5 rounded-full text-sm font-bold shadow-sm">🔥 Pizzas R$ 39,90</a>
+            <a href="#esfirras" class="whitespace-nowrap bg-white hover:bg-stone-200 text-stone-700 border border-stone-300 px-4 py-1.5 rounded-full text-sm font-semibold transition">🥟 Combos de Esfirras</a>
+            <a href="#bebidas" class="whitespace-nowrap bg-white hover:bg-stone-200 text-stone-700 border border-stone-300 px-4 py-1.5 rounded-full text-sm font-semibold transition">🥤 Bebidas</a>
+            <a href="#info" class="whitespace-nowrap bg-white hover:bg-stone-200 text-stone-700 border border-stone-300 px-4 py-1.5 rounded-full text-sm font-semibold transition">📍 Contato & Entrega</a>
+        </div>
+    </div>
+
+    <!-- CONTEÚDO PRINCIPAL -->
+    <main class="max-w-5xl mx-auto px-4 pt-8 space-y-12">
+
+        <!-- SEÇÃO 1: PIZZAS EM PROMOÇÃO (R$ 39,90) -->
+        <section id="promocoes" class="scroll-mt-32">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-6 gap-2">
+                <div>
+                    <span class="text-paraiso-red font-bold text-xs uppercase tracking-wider">Especial da Casa</span>
+                    <h2 class="font-display text-3xl font-bold text-stone-900">Pizzas em Promoção — R$ 39,90</h2>
+                </div>
+                <p class="text-sm text-stone-500">Toque em <strong>"+ Adicionar"</strong> para montar seu pedido</p>
+            </div>
+
+            <!-- Grid dos 10 sabores exatos do panfleto da foto -->
+            <div id="lista-pizzas-promo" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <!-- Preenchido automaticamente via JavaScript -->
+            </div>
+        </section>
+
+        <!-- SEÇÃO 2: COMBOS DE ESFIRRAS -->
+        <section id="esfirras" class="scroll-mt-32">
+            <div class="mb-6">
+                <span class="text-paraiso-green font-bold text-xs uppercase tracking-wider">Assadas na Hora</span>
+                <h2 class="font-display text-3xl font-bold text-stone-900">Combos de Esfirras Abertas</h2>
+                <p class="text-sm text-stone-600 mt-1">Sabores disponíveis: Carne, Queijo, Frango com Requeijão, Calabresa e Chocolate.</p>
+            </div>
+
+            <div id="lista-esfirras" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                <!-- Preenchido automaticamente via JavaScript -->
+            </div>
+        </section>
+
+        <!-- SEÇÃO 3: BEBIDAS -->
+        <section id="bebidas" class="scroll-mt-32">
+            <div class="mb-6">
+                <span class="text-stone-500 font-bold text-xs uppercase tracking-wider">Para Acompanhar</span>
+                <h2 class="font-display text-3xl font-bold text-stone-900">Bebidas Geladas</h2>
+            </div>
+
+            <div id="lista-bebidas" class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <!-- Preenchido automaticamente via JavaScript -->
+            </div>
+        </section>
+
+        <!-- SEÇÃO 4: INFORMAÇÕES, HORÁRIOS E TELEFONES -->
+        <section id="info" class="scroll-mt-32 bg-white rounded-3xl p-6 sm:p-8 border border-stone-200 shadow-sm">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="space-y-2">
+                    <div class="w-10 h-10 rounded-xl bg-red-50 text-paraiso-red flex items-center justify-center mb-3">
+                        <i data-lucide="clock" class="w-5 h-5"></i>
+                    </div>
+                    <h3 class="font-bold text-lg text-stone-900">Horário de Funcionamento</h3>
+                    <p class="text-sm text-stone-600">Terça a Domingo: <strong>18h00 às 23h30</strong></p>
+                    <p class="text-xs text-stone-400">Servimos no Local e Delivery em Botucatu</p>
+                </div>
+
+                <div class="space-y-2">
+                    <div class="w-10 h-10 rounded-xl bg-green-50 text-paraiso-green flex items-center justify-center mb-3">
+                        <i data-lucide="phone-call" class="w-5 h-5"></i>
+                    </div>
+                    <h3 class="font-bold text-lg text-stone-900">Telefones Fixos</h3>
+                    <p class="text-sm text-stone-700 font-semibold">(14) 3815-4314</p>
+                    <p class="text-sm text-stone-700 font-semibold">(14) 3813-2373</p>
+                </div>
+
+                <div class="space-y-2">
+                    <div class="w-10 h-10 rounded-xl bg-yellow-50 text-yellow-700 flex items-center justify-center mb-3">
+                        <i data-lucide="map-pin" class="w-5 h-5"></i>
+                    </div>
+                    <h3 class="font-bold text-lg text-stone-900">Localização</h3>
+                    <p class="text-sm text-stone-600">Botucatu - SP</p>
+                    <p class="text-xs text-stone-400">Tradição em Forno a Lenha desde 2001</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- BARRA FLUTUANTE INFERIOR (MOBILE/DESKTOP) QUANDO HÁ ITENS NO CARRINHO -->
+    <div id="barra-flutuante" class="fixed bottom-4 left-4 right-4 z-40 max-w-2xl mx-auto hidden">
+        <button onclick="abrirCarrinho()" class="w-full bg-paraiso-green hover:bg-green-800 text-white p-4 rounded-2xl shadow-2xl flex items-center justify-between transition transform hover:scale-[1.01]">
+            <div class="flex items-center gap-3">
+                <span id="flutuante-qtd" class="bg-white text-paraiso-green font-extrabold w-8 h-8 rounded-xl flex items-center justify-center text-sm">0</span>
+                <div class="text-left">
+                    <p class="text-xs text-green-100 font-medium">Ver meu pedido</p>
+                    <p class="font-bold text-sm">Finalizar no WhatsApp</p>
+                </div>
+            </div>
+            <div class="text-right">
+                <span id="flutuante-total" class="font-display font-bold text-xl">R$ 0,00</span>
+            </div>
+        </button>
+    </div>
+
+    <!-- MODAL DO CARRINHO / FINALIZAÇÃO DE PEDIDO -->
+    <div id="modal-carrinho" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm hidden flex items-end sm:items-center justify-center p-0 sm:p-4">
+        <div class="bg-white w-full max-w-lg rounded-t-3xl sm:rounded-3xl max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
+            
+            <!-- Topo do Modal -->
+            <div class="p-5 border-b border-stone-200 flex items-center justify-between bg-stone-50">
+                <div class="flex items-center gap-2">
+                    <i data-lucide="shopping-bag" class="w-5 h-5 text-paraiso-red"></i>
+                    <h3 class="font-display font-bold text-xl text-stone-900">Seu Pedido</h3>
+                </div>
+                <button onclick="fecharCarrinho()" class="p-2 rounded-full hover:bg-stone-200 text-stone-500 transition">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <!-- Lista de Itens e Formulário -->
+            <div class="p-5 overflow-y-auto space-y-5 flex-1">
+                <div id="itens-carrinho" class="space-y-3">
+                    <!-- Itens inseridos via JS -->
+                </div>
+
+                <!-- Dados para Entrega -->
+                <div id="form-entrega" class="space-y-3 pt-4 border-t border-stone-200">
+                    <h4 class="font-bold text-sm text-stone-800 uppercase tracking-wide">Dados para Entrega / Retirada</h4>
+                    
+                    <div>
+                        <label class="block text-xs font-semibold text-stone-600 mb-1">Seu Nome *</label>
+                        <input type="text" id="cliente-nome" placeholder="Ex: João Silva" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm focus:outline-none focus:border-paraiso-red">
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-2">
+                        <button type="button" id="btn-delivery" onclick="selecionarTipoEntrega('Delivery')" class="py-2.5 px-3 rounded-xl border-2 border-paraiso-red bg-red-50 text-paraiso-red font-bold text-xs flex items-center justify-center gap-1.5">
+                            🛵 Entrega (Delivery)
+                        </button>
+                        <button type="button" id="btn-retirada" onclick="selecionarTipoEntrega('Retirada')" class="py-2.5 px-3 rounded-xl border border-stone-300 bg-white text-stone-600 font-semibold text-xs flex items-center justify-center gap-1.5">
+                            🏪 Retirar no Balcão
+                        </button>
+                    </div>
+
+                    <div id="campo-endereco">
+                        <label class="block text-xs font-semibold text-stone-600 mb-1">Endereço Completo (Rua, Número, Bairro) *</label>
+                        <input type="text" id="cliente-endereco" placeholder="Ex: Rua Major Matheus, 123 - Vila dos Lavradores" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm focus:outline-none focus:border-paraiso-red">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold text-stone-600 mb-1">Forma de Pagamento</label>
+                        <select id="cliente-pagamento" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm bg-white focus:outline-none focus:border-paraiso-red">
+                            <option value="PIX">PIX (Chave na entrega ou antecipado)</option>
+                            <option value="Cartão de Crédito / Débito">Cartão (Levar maquininha)</option>
+                            <option value="Dinheiro">Dinheiro (Informar troco nas observações)</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold text-stone-600 mb-1">Observações (Opcional)</label>
+                        <input type="text" id="cliente-obs" placeholder="Ex: Sem cebola, troco para R$ 100, sabores das esfirras..." class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm focus:outline-none focus:border-paraiso-red">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Rodapé do Modal com Total e Botão WhatsApp -->
+            <div class="p-5 border-t border-stone-200 bg-stone-50 space-y-3">
+                <div class="flex items-center justify-between text-base font-bold text-stone-900">
+                    <span>Total do Pedido:</span>
+                    <span id="modal-total" class="font-display text-2xl text-paraiso-red">R$ 0,00</span>
+                </div>
+                <button onclick="enviarPedidoWhatsApp()" class="w-full bg-[#25D366] hover:bg-[#1ebe5d] text-white font-extrabold py-3.5 px-4 rounded-xl shadow-lg flex items-center justify-center gap-2 transition active:scale-95">
+                    <i data-lucide="message-circle" class="w-5 h-5"></i>
+                    Enviar Pedido pelo WhatsApp
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MENSAGEM DE AVISO PERSONALIZADA (SUBSTITUI ALERT) -->
+    <div id="toast-aviso" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 bg-stone-900 text-white px-5 py-3 rounded-2xl shadow-xl text-sm font-semibold hidden flex items-center gap-2 transition-all">
+        <span id="toast-texto">Aviso</span>
+    </div>
+
+    <!-- LÓGICA DO CARDÁPIO E CARRINHO -->
+    <script>
+        // Dados extraídos diretamente das imagens e panfletos da Neto Pizzaria Paraíso
+        const PRODUTOS = {
+            pizzasPromo: [
+                { id: 'p1', nome: '01. Botucatuense', desc: 'Calabresa moída, requeijão cremoso e molho de pimenta.', preco: 39.90, destaque: 'Mais Pedida' },
+                { id: 'p2', nome: '02. Toscaninha', desc: 'Calabresa moída e mussarela derretida.', preco: 39.90 },
+                { id: 'p3', nome: '03. Lombo', desc: 'Mussarela, lombo canadense fatiado e cebola.', preco: 39.90 },
+                { id: 'p4', nome: '04. Calabresa', desc: 'Calabresa fatiada e cebola selecionada.', preco: 39.90 },
+                { id: 'p5', nome: '05. Portuguesa', desc: 'Presunto, mussarela, cebola e ovos cozidos.', preco: 39.90 },
+                { id: 'p6', nome: '06. Palmito', desc: 'Palmito macio, ervilha e mussarela.', preco: 39.90 },
+                { id: 'p7', nome: '07. Baiana', desc: 'Calabresa moída, ovo, pimenta, cebola, parmesão e salsa.', preco: 39.90, destaque: 'Sucesso' },
+                { id: 'p8', nome: '08. Brócolis', desc: 'Mussarela, brócolis temperado e alho frito crocante.', preco: 39.90 },
+                { id: 'p9', nome: '09. Banana Nevada', desc: 'Doce: Banana fatiada coberta com chocolate branco.', preco: 39.90, doce: true },
+                { id: 'p10', nome: '10. Escarola', desc: 'Escarola refogada temperada e mussarela.', preco: 39.90 }
+            ],
+            esfirras: [
+                {
+                    id: 'e1',
+                    nome: 'Combo 20 Esfirras Abertas',
+                    desc: 'Escolha entre: Carne, Queijo, Frango com Requeijão e Calabresa. (Informe os sabores nas observações do pedido).',
+                    preco: 49.90,
+                    img: 'https://images.unsplash.com/photo-1628840042765-356cda07504e?auto=format&fit=crop&w=500&q=80',
+                    tag: 'Super Combo'
+                },
+                {
+                    id: 'e2',
+                    nome: 'Combo Esfirras Individual',
+                    desc: 'Perfeito para matar a fome! Mix especial com esfirras salgadas e doce.',
+                    preco: 24.90,
+                    img: 'https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=500&q=80',
+                    tag: 'Individual'
+                }
+            ],
+            bebidas: [
+                { id: 'b1', nome: 'Refrigerante 2 Litros', desc: 'Coca-Cola, Guaraná Antarctica ou Fanta', preco: 14.00 },
+                { id: 'b2', nome: 'Refrigerante Lata 350ml', desc: 'Coca-Cola, Guaraná ou Fanta Guaraná', preco: 6.00 },
+                { id: 'b3', nome: 'Água Mineral 500ml', desc: 'Com ou sem gás', preco: 4.00 }
+            ]
+        };
+
+        let carrinho = [];
+        let tipoEntrega = 'Delivery';
+
+        // Formata valores para Real (R$)
+        function formatarMoeda(valor) {
+            return valor.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+        }
+
+        // Exibe toast suave
+        function mostrarAviso(texto) {
+            const toast = document.getElementById('toast-aviso');
+            document.getElementById('toast-texto').innerText = texto;
+            toast.classList.remove('hidden');
+            setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 2500);
+        }
+
+        // Renderiza os produtos na tela
+        function renderizarCardapio() {
+            // 1. Pizzas em Promoção
+            const containerPizzas = document.getElementById('lista-pizzas-promo');
+            containerPizzas.innerHTML = PRODUTOS.pizzasPromo.map(pizza => `
+                <div class="bg-white rounded-2xl p-4 border border-stone-200 shadow-sm hover:border-paraiso-red/50 transition flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-start justify-between gap-2">
+                            <h3 class="font-bold text-stone-900 text-base">${pizza.nome}</h3>
+                            ${pizza.destaque ? `<span class="bg-amber-100 text-amber-800 text-[10px] font-extrabold px-2 py-0.5 rounded-full uppercase shrink-0">${pizza.destaque}</span>` : ''}
+                            ${pizza.doce ? `<span class="bg-pink-100 text-pink-800 text-[10px] font-extrabold px-2 py-0.5 rounded-full uppercase shrink-0">Doce</span>` : ''}
+                        </div>
+                        <p class="text-xs text-stone-500 mt-1 leading-relaxed">${pizza.desc}</p>
+                    </div>
+                    <div class="flex items-center justify-between mt-4 pt-3 border-t border-stone-100">
+                        <span class="font-display font-bold text-xl text-paraiso-red">${formatarMoeda(pizza.preco)}</span>
+                        <button onclick="adicionarItem('${pizza.id}', '${pizza.nome}', ${pizza.preco})" class="bg-stone-900 hover:bg-paraiso-red text-white text-xs font-bold px-3.5 py-2 rounded-xl transition flex items-center gap-1 active:scale-95">
+                            <i data-lucide="plus" class="w-3.5 h-3.5"></i> Adicionar
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+
+            // 2. Combos de Esfirras
+            const containerEsfirras = document.getElementById('lista-esfirras');
+            containerEsfirras.innerHTML = PRODUTOS.esfirras.map(item => `
+                <div class="bg-white rounded-2xl overflow-hidden border border-stone-200 shadow-sm flex flex-col sm:flex-row">
+                    <img src="${item.img}" alt="${item.nome}" class="w-full sm:w-36 h-40 sm:h-auto object-cover bg-stone-200">
+                    <div class="p-4 flex-1 flex flex-col justify-between">
+                        <div>
+                            <span class="inline-block bg-green-100 text-paraiso-green text-[10px] font-extrabold px-2 py-0.5 rounded-md uppercase mb-1">${item.tag}</span>
+                            <h3 class="font-bold text-stone-900 text-lg">${item.nome}</h3>
+                            <p class="text-xs text-stone-500 mt-1">${item.desc}</p>
+                        </div>
+                        <div class="flex items-center justify-between mt-4 pt-3 border-t border-stone-100">
+                            <span class="font-display font-bold text-2xl text-paraiso-green">${formatarMoeda(item.preco)}</span>
+                            <button onclick="adicionarItem('${item.id}', '${item.nome}', ${item.preco})" class="bg-paraiso-green hover:bg-green-800 text-white text-xs font-bold px-4 py-2.5 rounded-xl transition flex items-center gap-1 active:scale-95">
+                                <i data-lucide="plus" class="w-4 h-4"></i> Adicionar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+
+            // 3. Bebidas
+            const containerBebidas = document.getElementById('lista-bebidas');
+            containerBebidas.innerHTML = PRODUTOS.bebidas.map(bebida => `
+                <div class="bg-white rounded-2xl p-4 border border-stone-200 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <h3 class="font-bold text-stone-900 text-sm">${bebida.nome}</h3>
+                        <p class="text-xs text-stone-500 mt-0.5">${bebida.desc}</p>
+                    </div>
+                    <div class="flex items-center justify-between mt-3 pt-2 border-t border-stone-100">
+                        <span class="font-display font-bold text-lg text-stone-800">${formatarMoeda(bebida.preco)}</span>
+                        <button onclick="adicionarItem('${bebida.id}', '${bebida.nome}', ${bebida.preco})" class="bg-stone-100 hover:bg-stone-200 text-stone-800 text-xs font-bold px-3 py-1.5 rounded-lg transition">
+                            + Add
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+
+            lucide.createIcons();
+        }
+
+        // Adiciona produto ao carrinho
+        function adicionarItem(id, nome, preco) {
+            const existente = carrinho.find(item => item.id === id);
+            if (existente) {
+                existente.qtd += 1;
+            } else {
+                carrinho.push({ id, nome, preco, qtd: 1 });
+            }
+            atualizarCarrinhoUI();
+            mostrarAviso(`✅ ${nome} adicionado!`);
+        }
+
+        // Altera quantidade no carrinho
+        function alterarQuantidade(id, delta) {
+            const index = carrinho.findIndex(item => item.id === id);
+            if (index > -1) {
+                carrinho[index].qtd += delta;
+                if (carrinho[index].qtd <= 0) {
+                    carrinho.splice(index, 1);
+                }
+            }
+            atualizarCarrinhoUI();
+        }
+
+        // Atualiza badges, barra flutuante e modal
+        function atualizarCarrinhoUI() {
+            const totalQtd = carrinho.reduce((acc, item) => acc + item.qtd, 0);
+            const totalValor = carrinho.reduce((acc, item) => acc + (item.preco * item.qtd), 0);
+
+            document.getElementById('badge-carrinho').innerText = totalQtd;
+            document.getElementById('flutuante-qtd').innerText = totalQtd;
+            document.getElementById('flutuante-total').innerText = formatarMoeda(totalValor);
+            document.getElementById('modal-total').innerText = formatarMoeda(totalValor);
+
+            const barra = document.getElementById('barra-flutuante');
+            if (totalQtd > 0) {
+                barra.classList.remove('hidden');
+            } else {
+                barra.classList.add('hidden');
+            }
+
+            const listaItens = document.getElementById('itens-carrinho');
+            if (carrinho.length === 0) {
+                listaItens.innerHTML = `<p class="text-center text-stone-400 text-sm py-6">Seu carrinho está vazio. Escolha uma pizza deliciosa!</p>`;
+            } else {
+                listaItens.innerHTML = carrinho.map(item => `
+                    <div class="flex items-center justify-between bg-stone-50 p-3 rounded-xl border border-stone-200">
+                        <div class="pr-2">
+                            <p class="font-bold text-sm text-stone-900">${item.nome}</p>
+                            <p class="text-xs text-paraiso-red font-semibold">${formatarMoeda(item.preco * item.qtd)}</p>
+                        </div>
+                        <div class="flex items-center gap-2 bg-white border border-stone-300 rounded-lg p-1">
+                            <button onclick="alterarQuantidade('${item.id}', -1)" class="w-6 h-6 flex items-center justify-center text-stone-600 font-bold hover:bg-stone-100 rounded">-</button>
+                            <span class="text-xs font-extrabold w-5 text-center">${item.qtd}</span>
+                            <button onclick="alterarQuantidade('${item.id}', 1)" class="w-6 h-6 flex items-center justify-center text-paraiso-green font-bold hover:bg-stone-100 rounded">+</button>
+                        </div>
+                    </div>
+                `).join('');
+            }
+        }
+
+        function abrirCarrinho() {
+            atualizarCarrinhoUI();
+            document.getElementById('modal-carrinho').classList.remove('hidden');
+        }
+
+        function fecharCarrinho() {
+            document.getElementById('modal-carrinho').classList.add('hidden');
+        }
+
+        function selecionarTipoEntrega(tipo) {
+            tipoEntrega = tipo;
+            const btnDel = document.getElementById('btn-delivery');
+            const btnRet = document.getElementById('btn-retirada');
+            const campoEnd = document.getElementById('campo-endereco');
+
+            if (tipo === 'Delivery') {
+                btnDel.className = 'py-2.5 px-3 rounded-xl border-2 border-paraiso-red bg-red-50 text-paraiso-red font-bold text-xs flex items-center justify-center gap-1.5';
+                btnRet.className = 'py-2.5 px-3 rounded-xl border border-stone-300 bg-white text-stone-600 font-semibold text-xs flex items-center justify-center gap-1.5';
+                campoEnd.classList.remove('hidden');
+            } else {
+                btnRet.className = 'py-2.5 px-3 rounded-xl border-2 border-paraiso-green bg-green-50 text-paraiso-green font-bold text-xs flex items-center justify-center gap-1.5';
+                btnDel.className = 'py-2.5 px-3 rounded-xl border border-stone-300 bg-white text-stone-600 font-semibold text-xs flex items-center justify-center gap-1.5';
+                campoEnd.classList.add('hidden');
+            }
+        }
+
+        // Monta a mensagem formatada e abre o WhatsApp
+        function enviarPedidoWhatsApp() {
+            if (carrinho.length === 0) {
+                mostrarAviso('⚠️ Adicione pelo menos 1 item ao pedido!');
+                return;
+            }
+
+            const nome = document.getElementById('cliente-nome').value.trim();
+            const endereco = document.getElementById('cliente-endereco').value.trim();
+            const pagamento = document.getElementById('cliente-pagamento').value;
+            const obs = document.getElementById('cliente-obs').value.trim();
+
+            if (!nome) {
+                mostrarAviso('⚠️ Por favor, informe seu nome.');
+                return;
+            }
+            if (tipoEntrega === 'Delivery' && !endereco) {
+                mostrarAviso('⚠️ Informe o endereço para entrega.');
+                return;
+            }
+
+            let texto = `🍕 *NOVO PEDIDO - ${CONFIG_PIZZARIA.nome.toUpperCase()}*\n`;
+            texto += `------------------------------\n`;
+            texto += `*Cliente:* ${nome}\n`;
+            texto += `*Modalidade:* ${tipoEntrega}\n`;
+            if (tipoEntrega === 'Delivery') {
+                texto += `*Endereço:* ${endereco}\n`;
+            }
+            texto += `------------------------------\n`;
+            texto += `*ITENS DO PEDIDO:*\n`;
+
+            let total = 0;
+            carrinho.forEach(item => {
+                const sub = item.preco * item.qtd;
+                total += sub;
+                texto += `• ${item.qtd}x ${item.nome} (${formatarMoeda(sub)})\n`;
+            });
+
+            texto += `------------------------------\n`;
+            texto += `*Subtotal:* ${formatarMoeda(total)}\n`;
+            if (tipoEntrega === 'Delivery') {
+                texto += `_(Consultar taxa de entrega para o bairro)_\n`;
+            }
+            texto += `*Pagamento:* ${pagamento}\n`;
+            if (obs) {
+                texto += `*Observações:* ${obs}\n`;
+            }
+
+            const url = `https://wa.me/${CONFIG_PIZZARIA.whatsapp}?text=${encodeURIComponent(texto)}`;
+            window.open(url, '_blank');
+        }
+
+        // Inicializa ao carregar a página
+        window.onload = function() {
+            renderizarCardapio();
+            atualizarCarrinhoUI();
+        };
+    </script>
+</body>
+</html>
+
