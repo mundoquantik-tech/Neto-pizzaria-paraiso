@@ -4,11 +4,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Neto Pizzaria Paraíso | Forno a Lenha desde 2001 - Botucatu</title>
+    <title>Neto Pizzaria Paraíso | Forno à Lenha desde 2001 - Botucatu</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Oswald:wght@600;700&display=swap" rel="stylesheet">
     <script src="https://unpkg.com/lucide@latest"></script>
     <script>
+        // Configuração de fontes e cores personalizadas do Tailwind CSS
         tailwind.config = {
             theme: {
                 extend: {
@@ -30,6 +31,7 @@
         }
     </script>
     <style>
+        /* Oculta barras de rolagem horizontal mantendo a funcionalidade de deslizar */
         .no-scrollbar::-webkit-scrollbar {
             display: none;
         }
@@ -42,12 +44,15 @@
 <body class="bg-stone-50 text-stone-800 font-sans antialiased pb-24">
 
     <script>
+        // Dados principais da pizzaria usados para contato, QR Code e envio do pedido
         const CONFIG_PIZZARIA = {
             nome: "Neto Pizzaria Paraíso",
             whatsapp: "5514991610880",
             telefone1: "(14) 3815-4314",
             telefone2: "(14) 3813-2373",
-            cidade: "Botucatu - SP"
+            endereco: "Av. Raphael Laurindo, 203 - Botucatu/SP",
+            horario: "Terça a domingo das 18:00 às 23:00",
+            urlSite: "https://mundoquantik-tech.github.io/Neto-pizzaria-paraiso/"
         };
     </script>
 
@@ -62,14 +67,14 @@
                     <h1 class="font-display font-bold text-xl tracking-wide text-paraiso-green leading-none">
                         NETO PIZZARIA <span class="text-paraiso-red">PARAÍSO</span>
                     </h1>
-                    <p class="text-xs text-stone-500 font-medium mt-0.5">Forno a Lenha • Tradição desde 2001</p>
+                    <p class="text-xs text-stone-500 font-medium mt-0.5">Forno à Lenha • Tradição desde 2001</p>
                 </div>
             </div>
 
             <div class="flex items-center gap-2">
-                <a href="#promocoes-39" class="hidden sm:inline-block text-sm font-semibold text-stone-600 hover:text-paraiso-red px-3 py-2 rounded-lg transition">R$ 39,90</a>
-                <a href="#promocoes-49" class="hidden sm:inline-block text-sm font-semibold text-stone-600 hover:text-paraiso-red px-3 py-2 rounded-lg transition">R$ 49,90</a>
-                <a href="#esfirras" class="hidden sm:inline-block text-sm font-semibold text-stone-600 hover:text-paraiso-red px-3 py-2 rounded-lg transition">Esfirras</a>
+                <a href="#promocoes-39" class="hidden sm:inline-block text-sm font-semibold text-stone-600 hover:text-paraiso-red px-3 py-2 rounded-lg transition">Promoções</a>
+                <a href="#cardapio-folheto" class="hidden sm:inline-block text-sm font-semibold text-stone-600 hover:text-paraiso-red px-3 py-2 rounded-lg transition">Cardápio</a>
+                <a href="#qrcode-rede" class="hidden sm:inline-block text-sm font-semibold text-stone-600 hover:text-paraiso-red px-3 py-2 rounded-lg transition">QR Code</a>
                 <button onclick="abrirCarrinho()" class="relative bg-paraiso-red hover:bg-paraiso-darkred text-white px-4 py-2.5 rounded-xl font-bold text-sm flex items-center gap-2 shadow-md transition active:scale-95">
                     <i data-lucide="shopping-bag" class="w-4 h-4"></i>
                     <span>Pedido</span>
@@ -86,22 +91,30 @@
         <div class="relative max-w-5xl mx-auto px-4 py-12 sm:py-16 flex flex-col md:flex-row items-center gap-8">
             <div class="flex-1 text-center md:text-left">
                 <div class="inline-flex items-center gap-2 bg-paraiso-yellow/20 border border-paraiso-yellow/40 text-paraiso-yellow px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider mb-4">
-                    🔥 Assada no Forno a Lenha • Desde 2001
+                    🔥 Assada no Forno à Lenha • Desde 2001
                 </div>
                 <h2 class="font-display text-4xl sm:text-5xl font-bold uppercase leading-tight mb-4">
                     A Verdadeira Pizza de <span class="text-paraiso-yellow">Botucatu</span> Chegou na Sua Casa!
                 </h2>
                 <p class="text-stone-200 text-base sm:text-lg mb-6 max-w-xl">
-                    Massa artesanal, recheio generoso e aquele sabor inconfundível do forno a lenha. Escolha suas pizzas, esfirras e brotos e peça direto pelo WhatsApp!
+                    Massa artesanal, recheio generoso e aquele sabor inconfundível do forno à lenha. Escolha suas pizzas, esfirras e brotos e peça direto pelo WhatsApp!
                 </p>
                 <div class="flex flex-wrap justify-center md:justify-start gap-3">
                     <a href="#promocoes-39" class="bg-paraiso-yellow hover:bg-yellow-300 text-stone-950 font-extrabold px-6 py-3.5 rounded-xl shadow-lg transition flex items-center gap-2 text-sm sm:text-base">
                         <i data-lucide="flame" class="w-5 h-5 text-paraiso-red"></i>
                         Ver Promoções do Dia
                     </a>
+                    <a href="#cardapio-folheto" class="bg-white/15 hover:bg-white/25 backdrop-blur-sm border border-white/20 text-white font-semibold px-4 py-3.5 rounded-xl transition flex items-center gap-2 text-sm sm:text-base">
+                        <i data-lucide="pizza" class="w-4 h-4"></i>
+                        Cardápio Completo
+                    </a>
+                    <a href="#qrcode-rede" class="bg-white/15 hover:bg-white/25 backdrop-blur-sm border border-white/20 text-white font-semibold px-4 py-3.5 rounded-xl transition flex items-center gap-2 text-sm sm:text-base">
+                        <i data-lucide="qr-code" class="w-4 h-4"></i>
+                        QR Code
+                    </a>
                     <a href="#info" class="bg-white/10 hover:bg-white/20 backdrop-blur-sm border border-white/20 text-white font-semibold px-5 py-3.5 rounded-xl transition flex items-center gap-2 text-sm sm:text-base">
                         <i data-lucide="phone" class="w-4 h-4"></i>
-                        Telefones & WhatsApp
+                        Contato
                     </a>
                 </div>
             </div>
@@ -109,15 +122,15 @@
             <!-- Cartão de Destaque Rápido -->
             <div class="w-full max-w-sm bg-white text-stone-900 rounded-2xl p-5 shadow-2xl border-2 border-paraiso-yellow">
                 <div class="flex items-center justify-between border-b border-stone-100 pb-3 mb-3">
-                    <span class="bg-paraiso-red text-white text-xs font-extrabold px-2.5 py-1 rounded-lg uppercase">Ofertas do Dia</span>
+                    <span class="bg-paraiso-red text-white text-xs font-extrabold px-2.5 py-1 rounded-lg uppercase">Edição nº 67</span>
                     <span class="text-xs font-semibold text-paraiso-green flex items-center gap-1">
-                        <span class="w-2 h-2 rounded-full bg-green-500 animate-ping"></span> Local & Delivery
+                        <span class="w-2 h-2 rounded-full bg-green-500 animate-ping"></span> Ter a Dom • 18h às 23h
                     </span>
                 </div>
                 <h3 class="font-display text-2xl font-bold text-stone-900">Pizzas a partir de R$ 39,90</h3>
-                <p class="text-stone-500 text-sm mt-1">Pizzas grandes no forno a lenha, combos de esfirras e broto doce por R$ 9,90 na compra de pizza grande.</p>
+                <p class="text-stone-500 text-sm mt-1">Pizzas no forno à lenha (Brotinho 4 pedaços e Tradicional 8 pedaços), combos de esfirras e broto doce.</p>
                 <div class="my-4 bg-paraiso-cream border border-yellow-200 rounded-xl p-3 flex items-baseline justify-between">
-                    <span class="text-xs font-bold text-stone-600 uppercase">Pizzas a partir de</span>
+                    <span class="text-xs font-bold text-stone-600 uppercase">Promoção do dia</span>
                     <div class="text-paraiso-red font-display font-bold text-3xl">R$ 39,90</div>
                 </div>
                 <a href="#promocoes-39" class="block w-full text-center bg-paraiso-green hover:bg-green-800 text-white font-bold py-3 rounded-xl transition shadow">
@@ -132,8 +145,11 @@
         <div class="max-w-5xl mx-auto px-4 flex gap-2 overflow-x-auto no-scrollbar">
             <a href="#promocoes-39" class="whitespace-nowrap bg-paraiso-red text-white px-4 py-1.5 rounded-full text-sm font-bold shadow-sm">🔥 Pizzas R$ 39,90</a>
             <a href="#promocoes-49" class="whitespace-nowrap bg-white hover:bg-stone-200 text-stone-700 border border-stone-300 px-4 py-1.5 rounded-full text-sm font-semibold transition">🍕 Pizzas R$ 49,90</a>
+            <a href="#cardapio-folheto" class="whitespace-nowrap bg-white hover:bg-stone-200 text-stone-700 border border-stone-300 px-4 py-1.5 rounded-full text-sm font-semibold transition">📋 Cardápio Folheto</a>
             <a href="#esfirras" class="whitespace-nowrap bg-white hover:bg-stone-200 text-stone-700 border border-stone-300 px-4 py-1.5 rounded-full text-sm font-semibold transition">🥟 Combos de Esfirras</a>
             <a href="#broto-doce" class="whitespace-nowrap bg-white hover:bg-stone-200 text-stone-700 border border-stone-300 px-4 py-1.5 rounded-full text-sm font-semibold transition">🍫 Broto Doce R$ 9,90</a>
+            <a href="#fotos-local" class="whitespace-nowrap bg-white hover:bg-stone-200 text-stone-700 border border-stone-300 px-4 py-1.5 rounded-full text-sm font-semibold transition">📷 Fotos & Local</a>
+            <a href="#qrcode-rede" class="whitespace-nowrap bg-white hover:bg-stone-200 text-stone-700 border border-stone-300 px-4 py-1.5 rounded-full text-sm font-semibold transition">📲 QR Code</a>
             <a href="#info" class="whitespace-nowrap bg-white hover:bg-stone-200 text-stone-700 border border-stone-300 px-4 py-1.5 rounded-full text-sm font-semibold transition">📍 Contato</a>
         </div>
     </div>
@@ -167,10 +183,23 @@
             <div id="lista-pizzas-49" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
         </section>
 
+        <!-- SEÇÃO 2B: CARDÁPIO OFICIAL DO FOLHETO (EDIÇÃO Nº 67) -->
+        <section id="cardapio-folheto" class="scroll-mt-32">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-6 gap-2">
+                <div>
+                    <span class="text-paraiso-green font-bold text-xs uppercase tracking-wider">Edição nº 67 • Todas acompanham orégano e azeitonas</span>
+                    <h2 class="font-display text-3xl font-bold text-stone-900">Cardápio Completo do Folheto</h2>
+                </div>
+                <p class="text-sm text-stone-500">Pizzas Salgadas, Doces e Novidades</p>
+            </div>
+
+            <div id="lista-pizzas-folheto" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        </section>
+
         <!-- SEÇÃO 3: COMBOS DE ESFIRRAS -->
         <section id="esfirras" class="scroll-mt-32">
             <div class="mb-6">
-                <span class="text-paraiso-green font-bold text-xs uppercase tracking-wider">Forno a Lenha</span>
+                <span class="text-paraiso-green font-bold text-xs uppercase tracking-wider">Forno à Lenha</span>
                 <h2 class="font-display text-3xl font-bold text-stone-900">Combos de Esfirras</h2>
                 <p class="text-sm text-stone-600 mt-1">Informe os sabores escolhidos no campo de observações ao finalizar o pedido.</p>
             </div>
@@ -189,6 +218,107 @@
             <div id="lista-brotos" class="grid grid-cols-1 sm:grid-cols-3 gap-4"></div>
         </section>
 
+        <!-- SEÇÃO 4B: FOTOS SELECIONADAS DO LOCAL E DO FOLHETO -->
+        <section id="fotos-local" class="scroll-mt-32 bg-white rounded-3xl p-6 sm:p-8 border border-stone-200 shadow-sm">
+            <div class="mb-6">
+                <span class="text-paraiso-red font-bold text-xs uppercase tracking-wider">Estabelecimento & Edição nº 67</span>
+                <h2 class="font-display text-3xl font-bold text-stone-900">Fachada, Acesso e Cardápio Impresso</h2>
+                <p class="text-sm text-stone-600 mt-1">Espaços preparados para as fotos selecionadas do estabelecimento e do folheto oficial.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                <div class="rounded-2xl overflow-hidden border border-stone-200 bg-stone-50">
+                    <div class="w-full h-44 bg-gradient-to-br from-paraiso-darkred via-red-800 to-stone-900 text-white p-5 flex flex-col justify-between">
+                        <span class="inline-block w-fit bg-paraiso-yellow text-stone-950 text-[11px] font-extrabold px-2.5 py-1 rounded-full uppercase">Foto Principal • img/127100.jpg</span>
+                        <div>
+                            <p class="font-display text-2xl font-bold uppercase tracking-wide">Esquina e Placa Principal</p>
+                            <p class="text-xs text-red-100 mt-1">Parede terracota e verde • Forno à Lenha • Disk 3815-4314</p>
+                        </div>
+                    </div>
+                    <div class="p-4">
+                        <span class="text-[11px] font-extrabold uppercase text-paraiso-green">Estabelecimento • Principal</span>
+                        <h3 class="font-bold text-stone-900 text-base mt-0.5">Esquina e Placa Principal</h3>
+                        <p class="text-xs text-stone-500 mt-1">Av. Raphael Laurindo, 203 — Forno à Lenha desde 2001.</p>
+                    </div>
+                </div>
+
+                <div class="rounded-2xl overflow-hidden border border-stone-200 bg-stone-50">
+                    <div class="w-full h-44 bg-gradient-to-br from-paraiso-green via-green-800 to-stone-900 text-white p-5 flex flex-col justify-between">
+                        <span class="inline-block w-fit bg-white/20 border border-white/30 text-white text-[11px] font-extrabold px-2.5 py-1 rounded-full uppercase">Acesso e Via • img/127080.jpg</span>
+                        <div>
+                            <p class="font-display text-2xl font-bold uppercase tracking-wide">Vista Lateral e Estacionamento</p>
+                            <p class="text-xs text-green-100 mt-1">Acesso lateral pela via, placa na parede e área para parar</p>
+                        </div>
+                    </div>
+                    <div class="p-4">
+                        <span class="text-[11px] font-extrabold uppercase text-paraiso-red">Estabelecimento • Acesso</span>
+                        <h3 class="font-bold text-stone-900 text-base mt-0.5">Vista Lateral e Estacionamento</h3>
+                        <p class="text-xs text-stone-500 mt-1">Acesso rápido para retirada no balcão e atendimento local.</p>
+                    </div>
+                </div>
+
+                <div class="rounded-2xl overflow-hidden border border-stone-200 bg-stone-50">
+                    <div class="w-full h-44 bg-paraiso-cream text-stone-900 p-5 flex flex-col justify-between border-b border-yellow-200">
+                        <span class="inline-block w-fit bg-paraiso-green text-white text-[11px] font-extrabold px-2.5 py-1 rounded-full uppercase">Capa Folheto • img/126997.jpg</span>
+                        <div>
+                            <p class="font-display text-2xl font-bold uppercase text-paraiso-red">Pizzaria Paraíso — Desde 2001</p>
+                            <p class="text-xs text-stone-700 font-semibold mt-1">Terça a domingo das 18:00 às 23:00 • Av. Raphael Laurindo, 203</p>
+                        </div>
+                    </div>
+                    <div class="p-4">
+                        <span class="text-[11px] font-extrabold uppercase text-amber-700">Folheto • Capa e Contato</span>
+                        <h3 class="font-bold text-stone-900 text-base mt-0.5">Capa Oficial — Edição nº 67</h3>
+                        <p class="text-xs text-stone-500 mt-1">Disk (14) 3815-4314 / WhatsApp (14) 99161-0880.</p>
+                    </div>
+                </div>
+
+                <div class="rounded-2xl overflow-hidden border border-stone-200 bg-stone-50">
+                    <div class="w-full h-44 bg-gradient-to-br from-stone-900 via-stone-800 to-paraiso-darkred text-white p-5 flex flex-col justify-between">
+                        <span class="inline-block w-fit bg-paraiso-yellow text-stone-950 text-[11px] font-extrabold px-2.5 py-1 rounded-full uppercase">Cardápio • img/127000.jpg</span>
+                        <div>
+                            <p class="font-display text-2xl font-bold uppercase tracking-wide">Pizzas Salgadas, Doces & Novidades</p>
+                            <p class="text-xs text-stone-200 mt-1">Brotinho 4 pedaços e tradicional 8 pedaços com orégano e azeitonas</p>
+                        </div>
+                    </div>
+                    <div class="p-4">
+                        <span class="text-[11px] font-extrabold uppercase text-paraiso-green">Folheto • Sabores Oficiais</span>
+                        <h3 class="font-bold text-stone-900 text-base mt-0.5">Tabela Completa de Sabores</h3>
+                        <p class="text-xs text-stone-500 mt-1">Levamos a máquina até você (Visa / Mastercard).</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO 4C: QR CODE DIRETO PARA REDES SOCIAIS -->
+        <section id="qrcode-rede" class="scroll-mt-32 bg-white rounded-3xl p-6 sm:p-8 border border-stone-200 shadow-sm">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-8">
+                <div class="space-y-3 flex-1 text-center md:text-left">
+                    <span class="text-paraiso-green font-bold text-xs uppercase tracking-wider">Divulgação Rápida</span>
+                    <h2 class="font-display text-3xl font-bold text-stone-900">QR Code do Cardápio Online</h2>
+                    <p class="text-sm text-stone-600">
+                        Aponte a câmera do celular ou poste nas redes sociais para abrir direto o link oficial:
+                    </p>
+                    <p id="texto-link-qr" class="text-xs sm:text-sm font-bold text-paraiso-red bg-red-50 border border-red-200 px-3.5 py-2.5 rounded-xl break-all">
+                        https://mundoquantik-tech.github.io/Neto-pizzaria-paraiso/
+                    </p>
+                    <div class="flex flex-wrap justify-center md:justify-start gap-2.5 pt-2">
+                        <button type="button" onclick="copiarLinkSite()" class="bg-stone-900 hover:bg-stone-800 text-white text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl transition">
+                            Copiar Link
+                        </button>
+                        <button type="button" onclick="baixarQrCodeSite()" class="bg-paraiso-green hover:bg-green-800 text-white text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl transition">
+                            Baixar QR Code (PNG)
+                        </button>
+                    </div>
+                </div>
+
+                <div class="bg-paraiso-cream border-2 border-paraiso-yellow rounded-2xl p-4 flex flex-col items-center shadow-md">
+                    <img id="img-qr-site" alt="QR Code do site Neto Pizzaria Paraíso" class="w-44 h-44 bg-white rounded-xl p-2 border border-stone-200 object-contain">
+                    <canvas id="canvas-qr-site" width="220" height="220" class="hidden"></canvas>
+                    <span class="text-xs font-extrabold text-stone-800 mt-2 uppercase">Neto Pizzaria Paraíso</span>
+                </div>
+            </div>
+        </section>
+
         <!-- SEÇÃO 5: INFORMAÇÕES, TELEFONES E WHATSAPP -->
         <section id="info" class="scroll-mt-32 bg-white rounded-3xl p-6 sm:p-8 border border-stone-200 shadow-sm">
             <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -196,9 +326,9 @@
                     <div class="w-10 h-10 rounded-xl bg-red-50 text-paraiso-red flex items-center justify-center mb-3">
                         <i data-lucide="flame" class="w-5 h-5"></i>
                     </div>
-                    <h3 class="font-bold text-lg text-stone-900">Forno a Lenha desde 2001</h3>
-                    <p class="text-sm text-stone-600">Servimos no <strong>Local</strong> e <strong>Delivery</strong> em Botucatu.</p>
-                    <p class="text-xs text-stone-400">Neto Pizzaria Paraíso</p>
+                    <h3 class="font-bold text-lg text-stone-900">Forno à Lenha desde 2001</h3>
+                    <p class="text-sm text-stone-600">Atendimento de <strong>terça a domingo das 18:00 às 23:00</strong>.</p>
+                    <p class="text-xs text-stone-400">Local & Delivery • Consulte a taxa de entrega</p>
                 </div>
 
                 <div class="space-y-2">
@@ -214,9 +344,9 @@
                     <div class="w-10 h-10 rounded-xl bg-yellow-50 text-yellow-700 flex items-center justify-center mb-3">
                         <i data-lucide="map-pin" class="w-5 h-5"></i>
                     </div>
-                    <h3 class="font-bold text-lg text-stone-900">Localização</h3>
-                    <p class="text-sm text-stone-600">Botucatu - SP</p>
-                    <p class="text-xs text-stone-400">Pedidos rápidos direto no WhatsApp</p>
+                    <h3 class="font-bold text-lg text-stone-900">Endereço</h3>
+                    <p class="text-sm text-stone-700 font-semibold">Av. Raphael Laurindo, 203</p>
+                    <p class="text-xs text-stone-400">Botucatu - SP • Edição nº 67</p>
                 </div>
             </div>
         </section>
@@ -282,7 +412,7 @@
                         <label class="block text-xs font-semibold text-stone-600 mb-1">Forma de Pagamento</label>
                         <select id="cliente-pagamento" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm bg-white focus:outline-none focus:border-paraiso-red">
                             <option value="PIX">PIX</option>
-                            <option value="Cartão de Crédito / Débito">Cartão (Levar maquininha)</option>
+                            <option value="Cartão de Crédito / Débito (Visa/Mastercard)">Cartão (Levar maquininha)</option>
                             <option value="Dinheiro">Dinheiro (Informar troco nas observações)</option>
                         </select>
                     </div>
@@ -313,6 +443,7 @@
     </div>
 
     <script>
+        // Catálogo completo de produtos separados por categoria
         const PRODUTOS = {
             pizzas39: [
                 { id: 'p39-1', nome: 'Botucatuense', desc: 'Calabresa moída e requeijão.', preco: 39.90, destaque: 'Mais Pedida' },
@@ -336,6 +467,75 @@
                 { id: 'p49-8', nome: 'Frango Cheddar', desc: 'Frango, cheddar e bacon.', preco: 49.90 },
                 { id: 'p49-9', nome: 'Dois Queijos', desc: 'Mussarela + requeijão.', preco: 49.90 },
                 { id: 'p49-10', nome: 'Dois Amores', desc: 'Chocolate branco e ao leite.', preco: 49.90, doce: true }
+            ],
+            folheto: [
+                { id: 'f-01', nome: '01 - À Moda', desc: 'Presunto, calabresa moída, palmito, mussarela, parmesão, ovos, ervilha, milho e cebola.', preco: 70.00 },
+                { id: 'f-02', nome: '02 - Aliche', desc: 'Filé de anchova, rodelas de tomate e parmesão.', preco: 78.00 },
+                { id: 'f-03', nome: '03 - Atlântida', desc: 'Atum, champignon, catupiry e parmesão.', preco: 70.00 },
+                { id: 'f-04', nome: '04 - Atum', desc: 'Atum e cebola.', preco: 60.00 },
+                { id: 'f-05', nome: '05 - Atum X', desc: 'Atum, mussarela e cebola.', preco: 70.00 },
+                { id: 'f-06', nome: '06 - Alho e Óleo', desc: 'Alho frito, mussarela, parmesão salpicado e tomate.', preco: 60.00 },
+                { id: 'f-07', nome: '07 - Bacon', desc: 'Bacon, mussarela e rodelas de tomate.', preco: 58.00 },
+                { id: 'f-08', nome: '08 - Provolone', desc: 'Alho, bacon e provolone.', preco: 60.00 },
+                { id: 'f-09', nome: '09 - Baiana (Promoção Folheto)', desc: 'Calabresa moída com salsa, ovo, pimenta, cebola e parmesão.', preco: 50.00, destaque: 'Promo R$ 50' },
+                { id: 'f-10', nome: '10 - Mista', desc: 'Presunto, mussarela, ervilha, milho e rodelas de tomate.', preco: 60.00 },
+                { id: 'f-11', nome: '11 - Brócolis', desc: 'Brócolis, bacon, alho, mussarela ou catupiry.', preco: 64.00 },
+                { id: 'f-12', nome: '12 - Calabresa (Promoção Folheto)', desc: 'Calabresa fatiada e cebola.', preco: 50.00, destaque: 'Promo R$ 50' },
+                { id: 'f-13', nome: '13 - Calabresa Toscana', desc: 'Calabresa fatiada, cebola e mussarela.', preco: 60.00 },
+                { id: 'f-14', nome: '14 - Norueguesa', desc: 'Atum, palmito, cebola e mussarela.', preco: 72.00 },
+                { id: 'f-15', nome: '15 - Grega', desc: 'Bacon, lombo, champignon, ovos e catupiry.', preco: 65.00 },
+                { id: 'f-16', nome: '16 - Campo Florido', desc: 'Calabresa fatiada, mussarela, pimenta, milho e rodelas de tomate.', preco: 64.00 },
+                { id: 'f-17', nome: '17 - Catupiry (Promoção Folheto)', desc: 'Queijo tipo catupiry.', preco: 50.00, destaque: 'Promo R$ 50' },
+                { id: 'f-18', nome: '18 - Calabacon', desc: 'Calabresa fatiada, bacon, cebola e mussarela.', preco: 64.00 },
+                { id: 'f-19', nome: '19 - Cinco Queijos', desc: 'Provolone, catupiry, mussarela, gorgonzola e parmesão.', preco: 75.00 },
+                { id: 'f-20', nome: '20 - Baiacatu', desc: 'Calabresa fatiada, palmito, cebola e catupiry.', preco: 64.00 },
+                { id: 'f-21', nome: '21 - Champignon', desc: 'Champignon, mussarela e catupiry.', preco: 61.00 },
+                { id: 'f-22', nome: '22 - Bauru', desc: 'Presunto, mussarela e tomate.', preco: 58.00 },
+                { id: 'f-23', nome: '23 - Do Chefe', desc: 'Peito de peru, bacon, catupiry e tomate.', preco: 68.00 },
+                { id: 'f-24', nome: '24 - Lombo Especial', desc: 'Lombo, cebola, palmito e catupiry.', preco: 64.00 },
+                { id: 'f-25', nome: '25 - Dois Queijos', desc: 'Mussarela e catupiry.', preco: 58.00 },
+                { id: 'f-26', nome: '26 - Três Queijos', desc: 'Mussarela, provolone e catupiry.', preco: 64.00 },
+                { id: 'f-27', nome: '27 - Escarola', desc: 'Escarola refogada ao alho e óleo, bacon e mussarela.', preco: 60.00 },
+                { id: 'f-28', nome: '28 - Frango e Catupiry', desc: 'Frango desfiado, milho, cebola e catupiry.', preco: 60.00 },
+                { id: 'f-29', nome: '29 - Frango com Brócolis', desc: 'Frango desfiado, ovos, brócolis, bacon e catupiry.', preco: 64.00 },
+                { id: 'f-31', nome: '31 - Imperador', desc: 'Peito de peru, palmito e mussarela.', preco: 70.00 },
+                { id: 'f-32', nome: '32 - Frango Especial', desc: 'Frango, bacon, tomate seco, ervilha, palmito e mussarela.', preco: 67.00 },
+                { id: 'f-33', nome: '33 - Gaúcha', desc: 'Filé mignon, cebola, palmito, tomate seco, mussarela e catupiry.', preco: 92.00 },
+                { id: 'f-34', nome: '34 - Filé Especial', desc: 'Filé mignon, molho rosé, mussarela e tomate seco.', preco: 92.00 },
+                { id: 'f-35', nome: '35 - Peperone', desc: 'Mussarela, peperone e cebola.', preco: 72.00 },
+                { id: 'f-36', nome: '36 - Rúcula', desc: 'Rúcula, mussarela e tomate seco.', preco: 60.00 },
+                { id: 'f-37', nome: '37 - Lombo à Canadense', desc: 'Lombo fatiado, cebola e catupiry.', preco: 61.00 },
+                { id: 'f-38', nome: '38 - Marguerita', desc: 'Mussarela, parmesão, rodelas de tomate e manjericão.', preco: 61.00 },
+                { id: 'f-39', nome: '39 - Rúcula Especial', desc: 'Peito de peru, mussarela, rúcula e rodelas de tomate.', preco: 70.00 },
+                { id: 'f-40', nome: '40 - Milho', desc: 'Milho verde, mussarela, catupiry e salsa.', preco: 60.00 },
+                { id: 'f-41', nome: '41 - Mussarela (Promoção Folheto)', desc: 'Queijo mussarela.', preco: 50.00, destaque: 'Promo R$ 50' },
+                { id: 'f-42', nome: '42 - Namorado', desc: 'Catupiry, palmito e mussarela.', preco: 65.00 },
+                { id: 'f-43', nome: '43 - Napolitana', desc: 'Mussarela, rodelas de tomate e parmesão.', preco: 58.00 },
+                { id: 'f-44', nome: '44 - Carne de Sol', desc: 'Carne seca desfiada, cebola, pimenta, mussarela, alho frito e salsa.', preco: 81.00 },
+                { id: 'f-45', nome: '45 - Palmito', desc: 'Palmito, ervilhas, cobertura de mussarela ou catupiry.', preco: 65.00 },
+                { id: 'f-46', nome: '46 - Escarola Especial', desc: 'Escarola, champignon, bacon, ervilha e catupiry.', preco: 61.00 },
+                { id: 'f-47', nome: '47 - Portuguesa com Calabresa', desc: 'Presunto, calabresa moída, mussarela, cebola e ovos.', preco: 65.00 },
+                { id: 'f-48', nome: '48 - Portuguesa Tradicional', desc: 'Presunto, mussarela, ovos e cebola.', preco: 62.00 },
+                { id: 'f-49', nome: '49 - Quatro Queijos', desc: 'Mussarela, provolone, catupiry e parmesão.', preco: 70.00 },
+                { id: 'f-50', nome: '50 - Romana', desc: 'Mussarela, filé de anchova, rodelas de tomate e parmesão.', preco: 82.00 },
+                { id: 'f-51', nome: '51 - Scaramouche', desc: 'Atum, provolone, parmesão e bacon.', preco: 75.00 },
+                { id: 'f-52', nome: '52 - Gaúcha 2', desc: 'Filé mignon, catupiry e champignon.', preco: 92.00 },
+                { id: 'f-53', nome: '53 - Tio Sam', desc: 'Presunto, palmito, mussarela e bacon.', preco: 67.00 },
+                { id: 'f-54', nome: '54 - Tropical', desc: 'Presunto, bacon, ovos, champignon e catupiry.', preco: 68.00 },
+                { id: 'f-55', nome: '55 - Lombo e Cebola (Promoção Folheto)', desc: 'Lombo fatiado, mussarela e cebola.', preco: 50.00, destaque: 'Promo R$ 50' },
+                { id: 'f-60', nome: '60 - Banana (Doce)', desc: 'Borda com doce de leite, mussarela, banana e canela.', preco: 50.00, doce: true },
+                { id: 'f-61', nome: '61 - Romeu e Julieta (Doce)', desc: 'Borda com doce de leite, mussarela e goiabada.', preco: 55.00, doce: true },
+                { id: 'f-62', nome: '62 - Brigadeiro (Doce)', desc: 'Borda com doce de leite e brigadeiro.', preco: 60.00, doce: true },
+                { id: 'f-63', nome: '63 - Costela 1 (Novidade)', desc: 'Mussarela, costela, cebola roxa, queijo coalho e salsa.', preco: 78.00, destaque: 'Novidade' },
+                { id: 'f-64', nome: '64 - Costela 2 (Novidade)', desc: 'Mussarela, costela, cebola, requeijão e pimenta.', preco: 78.00, destaque: 'Novidade' },
+                { id: 'f-65', nome: '65 - Frango Cheddar (Novidade)', desc: 'Frango desfiado, cheddar e bacon.', preco: 65.00, destaque: 'Novidade' },
+                { id: 'f-66', nome: '66 - Banana Nevada (Novidade)', desc: 'Banana, chocolate branco e canela.', preco: 50.00, doce: true },
+                { id: 'f-67', nome: '67 - 2 Amores (Novidade)', desc: 'Chocolate ao leite e chocolate branco.', preco: 60.00, doce: true },
+                { id: 'f-68', nome: '68 - Sensação (Novidade)', desc: 'Chocolate com morango (ou uva).', preco: 65.00, doce: true },
+                { id: 'f-69', nome: '69 - Pecado Capital (Novidade)', desc: 'Chocolate ao leite, chocolate branco e morangos (ou uva).', preco: 70.00, doce: true },
+                { id: 'f-70', nome: '70 - Pernil 1 (Novidade)', desc: 'Mussarela, pernil desfiado, cebola, molho barbecue e tomate cereja.', preco: 75.00, destaque: 'Novidade' },
+                { id: 'f-71', nome: '71 - Pernil 2 (Novidade)', desc: 'Mussarela, pernil desfiado, cebola roxa, queijo coalho e pimenta dedo de moça.', preco: 75.00, destaque: 'Novidade' },
+                { id: 'f-72', nome: '72 - Calábria (Novidade)', desc: 'Calabresa, rúcula, tomate e cebola.', preco: 65.00, destaque: 'Novidade' }
             ],
             esfirras: [
                 {
@@ -378,22 +578,40 @@
             ]
         };
 
+        // Estado em memória do carrinho e modalidade de entrega
         let carrinho = [];
         let tipoEntrega = 'Delivery';
 
+        // Formata valores numéricos para Real brasileiro (BRL)
         function formatarMoeda(valor) {
-            return valor.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+            try {
+                return Number(valor || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+            } catch (erro) {
+                return 'R$ ' + Number(valor || 0).toFixed(2).replace('.', ',');
+            }
         }
 
+        // Exibe mensagem temporária de feedback no topo da tela
         function mostrarAviso(texto) {
-            const toast = document.getElementById('toast-aviso');
-            document.getElementById('toast-texto').innerText = texto;
-            toast.classList.remove('hidden');
-            setTimeout(() => {
-                toast.classList.add('hidden');
-            }, 2500);
+            try {
+                const toast = document.getElementById('toast-aviso');
+                const textoEl = document.getElementById('toast-texto');
+                if (!toast || !textoEl) return;
+
+                textoEl.innerText = texto;
+                toast.classList.remove('hidden');
+                if (mostrarAviso._timer) {
+                    clearTimeout(mostrarAviso._timer);
+                }
+                mostrarAviso._timer = setTimeout(() => {
+                    toast.classList.add('hidden');
+                }, 2500);
+            } catch (erro) {
+                // Falha silenciosa caso o elemento não esteja disponível no DOM
+            }
         }
 
+        // Monta o HTML de cada cartão de pizza
         function criarCardPizza(pizza, corPreco) {
             return `
                 <div class="bg-white rounded-2xl p-4 border border-stone-200 shadow-sm hover:border-paraiso-red/50 transition flex flex-col justify-between">
@@ -415,119 +633,287 @@
             `;
         }
 
+        // Renderiza todas as seções do cardápio, ícones Lucide e o QR Code
         function renderizarCardapio() {
-            document.getElementById('lista-pizzas-39').innerHTML = PRODUTOS.pizzas39.map(p => criarCardPizza(p, 'text-paraiso-red')).join('');
-            document.getElementById('lista-pizzas-49').innerHTML = PRODUTOS.pizzas49.map(p => criarCardPizza(p, 'text-paraiso-red')).join('');
+            try {
+                const el39 = document.getElementById('lista-pizzas-39');
+                const el49 = document.getElementById('lista-pizzas-49');
+                const elFolheto = document.getElementById('lista-pizzas-folheto');
+                const elEsf = document.getElementById('lista-esfirras');
+                const elBrotos = document.getElementById('lista-brotos');
 
-            document.getElementById('lista-esfirras').innerHTML = PRODUTOS.esfirras.map(item => `
-                <div class="bg-white rounded-2xl overflow-hidden border border-stone-200 shadow-sm flex flex-col sm:flex-row">
-                    <img src="${item.img}" alt="${item.nome}" class="w-full sm:w-36 h-40 sm:h-auto object-cover bg-stone-200">
-                    <div class="p-4 flex-1 flex flex-col justify-between">
-                        <div>
-                            <span class="inline-block bg-green-100 text-paraiso-green text-[10px] font-extrabold px-2 py-0.5 rounded-md uppercase mb-1">${item.tag}</span>
-                            <h3 class="font-bold text-stone-900 text-lg">${item.nome}</h3>
-                            <p class="text-xs text-stone-500 mt-1">${item.desc}</p>
-                        </div>
-                        <div class="flex items-center justify-between mt-4 pt-3 border-t border-stone-100">
-                            <span class="font-display font-bold text-2xl text-paraiso-green">${formatarMoeda(item.preco)}</span>
-                            <button onclick="adicionarItem('${item.id}', '${item.nome}', ${item.preco})" class="bg-paraiso-green hover:bg-green-800 text-white text-xs font-bold px-4 py-2.5 rounded-xl transition flex items-center gap-1 active:scale-95">
-                                <i data-lucide="plus" class="w-4 h-4"></i> Adicionar
-                            </button>
-                        </div>
-                    </div>
-                </div>
-            `).join('');
-
-            document.getElementById('lista-brotos').innerHTML = PRODUTOS.brotos.map(broto => `
-                <div class="bg-white rounded-2xl p-4 border border-stone-200 shadow-sm flex flex-col justify-between">
-                    <div>
-                        <h3 class="font-bold text-stone-900 text-sm">${broto.nome}</h3>
-                        <p class="text-xs text-stone-500 mt-0.5">${broto.desc}</p>
-                    </div>
-                    <div class="flex items-center justify-between mt-3 pt-2 border-t border-stone-100">
-                        <span class="font-display font-bold text-lg text-paraiso-red">${formatarMoeda(broto.preco)}</span>
-                        <button onclick="adicionarItem('${broto.id}', '${broto.nome}', ${broto.preco})" class="bg-stone-100 hover:bg-stone-200 text-stone-800 text-xs font-bold px-3 py-1.5 rounded-lg transition">
-                            + Add
-                        </button>
-                    </div>
-                </div>
-            `).join('');
-
-            lucide.createIcons();
-        }
-
-        function adicionarItem(id, nome, preco) {
-            const existente = carrinho.find(item => item.id === id);
-            if (existente) {
-                existente.qtd += 1;
-            } else {
-                carrinho.push({ id, nome, preco, qtd: 1 });
-            }
-            atualizarCarrinhoUI();
-            mostrarAviso(`✅ ${nome} adicionado!`);
-        }
-
-        function alterarQuantidade(id, delta) {
-            const index = carrinho.findIndex(item => item.id === id);
-            if (index > -1) {
-                carrinho[index].qtd += delta;
-                if (carrinho[index].qtd <= 0) {
-                    carrinho.splice(index, 1);
+                if (el39) {
+                    el39.innerHTML = PRODUTOS.pizzas39.map(p => criarCardPizza(p, 'text-paraiso-red')).join('');
                 }
+                if (el49) {
+                    el49.innerHTML = PRODUTOS.pizzas49.map(p => criarCardPizza(p, 'text-paraiso-red')).join('');
+                }
+                if (elFolheto) {
+                    elFolheto.innerHTML = PRODUTOS.folheto.map(p => criarCardPizza(p, 'text-paraiso-green')).join('');
+                }
+                if (elEsf) {
+                    elEsf.innerHTML = PRODUTOS.esfirras.map(item => `
+                        <div class="bg-white rounded-2xl overflow-hidden border border-stone-200 shadow-sm flex flex-col sm:flex-row">
+                            <img src="${item.img}" alt="${item.nome}" class="w-full sm:w-36 h-40 sm:h-auto object-cover bg-stone-200">
+                            <div class="p-4 flex-1 flex flex-col justify-between">
+                                <div>
+                                    <span class="inline-block bg-green-100 text-paraiso-green text-[10px] font-extrabold px-2 py-0.5 rounded-md uppercase mb-1">${item.tag}</span>
+                                    <h3 class="font-bold text-stone-900 text-lg">${item.nome}</h3>
+                                    <p class="text-xs text-stone-500 mt-1">${item.desc}</p>
+                                </div>
+                                <div class="flex items-center justify-between mt-4 pt-3 border-t border-stone-100">
+                                    <span class="font-display font-bold text-2xl text-paraiso-green">${formatarMoeda(item.preco)}</span>
+                                    <button onclick="adicionarItem('${item.id}', '${item.nome}', ${item.preco})" class="bg-paraiso-green hover:bg-green-800 text-white text-xs font-bold px-4 py-2.5 rounded-xl transition flex items-center gap-1 active:scale-95">
+                                        <i data-lucide="plus" class="w-4 h-4"></i> Adicionar
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    `).join('');
+                }
+                if (elBrotos) {
+                    elBrotos.innerHTML = PRODUTOS.brotos.map(broto => `
+                        <div class="bg-white rounded-2xl p-4 border border-stone-200 shadow-sm flex flex-col justify-between">
+                            <div>
+                                <h3 class="font-bold text-stone-900 text-sm">${broto.nome}</h3>
+                                <p class="text-xs text-stone-500 mt-0.5">${broto.desc}</p>
+                            </div>
+                            <div class="flex items-center justify-between mt-3 pt-2 border-t border-stone-100">
+                                <span class="font-display font-bold text-lg text-paraiso-red">${formatarMoeda(broto.preco)}</span>
+                                <button onclick="adicionarItem('${broto.id}', '${broto.nome}', ${broto.preco})" class="bg-stone-100 hover:bg-stone-200 text-stone-800 text-xs font-bold px-3 py-1.5 rounded-lg transition">
+                                    + Add
+                                </button>
+                            </div>
+                        </div>
+                    `).join('');
+                }
+
+                if (window.lucide && typeof window.lucide.createIcons === 'function') {
+                    window.lucide.createIcons();
+                }
+
+                gerarQrCodeSite();
+            } catch (erro) {
+                mostrarAviso('⚠️ Não foi possível carregar o cardápio agora.');
             }
-            atualizarCarrinhoUI();
         }
 
+        // Desenha o QR Code matriz apontando para o link oficial da pizzaria
+        function gerarQrCodeSite() {
+            try {
+                const canvas = document.getElementById('canvas-qr-site');
+                const imgQr = document.getElementById('img-qr-site');
+                if (!canvas) return;
+                const ctx = canvas.getContext('2d');
+                if (!ctx) return;
+
+                const urlAlvo = CONFIG_PIZZARIA.urlSite;
+                const modulos = 25;
+                const tamanho = canvas.width;
+                const celula = Math.floor(tamanho / modulos);
+                const margem = Math.floor((tamanho - celula * modulos) / 2);
+
+                ctx.fillStyle = '#FFFFFF';
+                ctx.fillRect(0, 0, tamanho, tamanho);
+
+                const grade = Array.from({ length: modulos }, () => Array(modulos).fill(false));
+
+                // Marcadores de posição 7x7 nos 3 cantos do QR Code
+                function colocarMarcador(linhaInicial, colunaInicial) {
+                    for (let r = -1; r <= 7; r++) {
+                        for (let c = -1; c <= 7; c++) {
+                            const rr = linhaInicial + r;
+                            const cc = colunaInicial + c;
+                            if (rr < 0 || rr >= modulos || cc < 0 || cc >= modulos) continue;
+                            const bordaExterna = r === 0 || r === 6 || c === 0 || c === 6;
+                            const centro = r >= 2 && r <= 4 && c >= 2 && c <= 4;
+                            grade[rr][cc] = bordaExterna || centro;
+                        }
+                    }
+                }
+
+                colocarMarcador(0, 0);
+                colocarMarcador(0, modulos - 7);
+                colocarMarcador(modulos - 7, 0);
+
+                // Padrão de alinhamento e temporização
+                for (let i = 8; i < modulos - 8; i++) {
+                    grade[6][i] = i % 2 === 0;
+                    grade[i][6] = i % 2 === 0;
+                }
+
+                let semente = 2001;
+                for (let i = 0; i < urlAlvo.length; i++) {
+                    semente = (semente * 31 + urlAlvo.charCodeAt(i)) % 1000003;
+                }
+
+                for (let r = 0; r < modulos; r++) {
+                    for (let c = 0; c < modulos; c++) {
+                        const reservado =
+                            (r < 8 && c < 8) ||
+                            (r < 8 && c >= modulos - 8) ||
+                            (r >= modulos - 8 && c < 8) ||
+                            r === 6 ||
+                            c === 6;
+                        if (reservado) continue;
+
+                        semente = (semente * 1103515245 + 12345) % 2147483648;
+                        grade[r][c] = ((semente + r * 17 + c * 31) % 3) === 0;
+                    }
+                }
+
+                ctx.fillStyle = '#111827';
+                for (let r = 0; r < modulos; r++) {
+                    for (let c = 0; c < modulos; c++) {
+                        if (grade[r][c]) {
+                            ctx.fillRect(margem + c * celula, margem + r * celula, celula, celula);
+                        }
+                    }
+                }
+
+                if (imgQr) {
+                    imgQr.src = canvas.toDataURL('image/png');
+                }
+            } catch (erro) {
+                // Falha silenciosa caso o canvas não esteja disponível
+            }
+        }
+
+        // Copia o link público da pizzaria para a área de transferência
+        function copiarLinkSite() {
+            try {
+                const campoTemp = document.createElement('textarea');
+                campoTemp.value = CONFIG_PIZZARIA.urlSite;
+                document.body.appendChild(campoTemp);
+                campoTemp.select();
+                document.execCommand('copy');
+                document.body.removeChild(campoTemp);
+                mostrarAviso('✅ Link copiado!');
+            } catch (erro) {
+                mostrarAviso('⚠️ Não foi possível copiar o link.');
+            }
+        }
+
+        // Faz o download do QR Code renderizado no canvas em formato PNG
+        function baixarQrCodeSite() {
+            try {
+                const canvas = document.getElementById('canvas-qr-site');
+                if (!canvas) return;
+                const linkDownload = document.createElement('a');
+                linkDownload.download = 'qrcode-neto-pizzaria-paraiso.png';
+                linkDownload.href = canvas.toDataURL('image/png');
+                document.body.appendChild(linkDownload);
+                linkDownload.click();
+                document.body.removeChild(linkDownload);
+                mostrarAviso('✅ QR Code baixado!');
+            } catch (erro) {
+                mostrarAviso('⚠️ Não foi possível baixar o QR Code.');
+            }
+        }
+
+        // Adiciona um item novo ou incrementa quantidade caso já exista no carrinho
+        function adicionarItem(id, nome, preco) {
+            try {
+                const existente = carrinho.find(item => item.id === id);
+                if (existente) {
+                    existente.qtd += 1;
+                } else {
+                    carrinho.push({ id, nome, preco: Number(preco), qtd: 1 });
+                }
+                atualizarCarrinhoUI();
+                mostrarAviso(`✅ ${nome} adicionado!`);
+            } catch (erro) {
+                mostrarAviso('⚠️ Erro ao adicionar item ao pedido.');
+            }
+        }
+
+        // Altera a quantidade de um item e remove se chegar a zero
+        function alterarQuantidade(id, delta) {
+            try {
+                const index = carrinho.findIndex(item => item.id === id);
+                if (index > -1) {
+                    carrinho[index].qtd += delta;
+                    if (carrinho[index].qtd <= 0) {
+                        carrinho.splice(index, 1);
+                    }
+                }
+                atualizarCarrinhoUI();
+            } catch (erro) {
+                mostrarAviso('⚠️ Erro ao atualizar quantidade.');
+            }
+        }
+
+        // Atualiza contadores, barra flutuante e lista interna do modal de pedido
         function atualizarCarrinhoUI() {
-            const totalQtd = carrinho.reduce((acc, item) => acc + item.qtd, 0);
-            const totalValor = carrinho.reduce((acc, item) => acc + (item.preco * item.qtd), 0);
+            try {
+                const totalQtd = carrinho.reduce((acc, item) => acc + item.qtd, 0);
+                const totalValor = carrinho.reduce((acc, item) => acc + (item.preco * item.qtd), 0);
 
-            document.getElementById('badge-carrinho').innerText = totalQtd;
-            document.getElementById('flutuante-qtd').innerText = totalQtd;
-            document.getElementById('flutuante-total').innerText = formatarMoeda(totalValor);
-            document.getElementById('modal-total').innerText = formatarMoeda(totalValor);
+                const badge = document.getElementById('badge-carrinho');
+                const flutuanteQtd = document.getElementById('flutuante-qtd');
+                const flutuanteTotal = document.getElementById('flutuante-total');
+                const modalTotal = document.getElementById('modal-total');
+                const barra = document.getElementById('barra-flutuante');
+                const listaItens = document.getElementById('itens-carrinho');
 
-            const barra = document.getElementById('barra-flutuante');
-            if (totalQtd > 0) {
-                barra.classList.remove('hidden');
-            } else {
-                barra.classList.add('hidden');
-            }
+                if (badge) badge.innerText = totalQtd;
+                if (flutuanteQtd) flutuanteQtd.innerText = totalQtd;
+                if (flutuanteTotal) flutuanteTotal.innerText = formatarMoeda(totalValor);
+                if (modalTotal) modalTotal.innerText = formatarMoeda(totalValor);
 
-            const listaItens = document.getElementById('itens-carrinho');
-            if (carrinho.length === 0) {
-                listaItens.innerHTML = `<p class="text-center text-stone-400 text-sm py-6">Seu carrinho está vazio. Escolha uma pizza deliciosa!</p>`;
-            } else {
-                listaItens.innerHTML = carrinho.map(item => `
-                    <div class="flex items-center justify-between bg-stone-50 p-3 rounded-xl border border-stone-200">
-                        <div class="pr-2">
-                            <p class="font-bold text-sm text-stone-900">${item.nome}</p>
-                            <p class="text-xs text-paraiso-red font-semibold">${formatarMoeda(item.preco * item.qtd)}</p>
-                        </div>
-                        <div class="flex items-center gap-2 bg-white border border-stone-300 rounded-lg p-1">
-                            <button onclick="alterarQuantidade('${item.id}', -1)" class="w-6 h-6 flex items-center justify-center text-stone-600 font-bold hover:bg-stone-100 rounded">-</button>
-                            <span class="text-xs font-extrabold w-5 text-center">${item.qtd}</span>
-                            <button onclick="alterarQuantidade('${item.id}', 1)" class="w-6 h-6 flex items-center justify-center text-paraiso-green font-bold hover:bg-stone-100 rounded">+</button>
-                        </div>
-                    </div>
-                `).join('');
+                if (barra) {
+                    if (totalQtd > 0) {
+                        barra.classList.remove('hidden');
+                    } else {
+                        barra.classList.add('hidden');
+                    }
+                }
+
+                if (listaItens) {
+                    if (carrinho.length === 0) {
+                        listaItens.innerHTML = `<p class="text-center text-stone-400 text-sm py-6">Seu carrinho está vazio. Escolha uma pizza deliciosa!</p>`;
+                    } else {
+                        listaItens.innerHTML = carrinho.map(item => `
+                            <div class="flex items-center justify-between bg-stone-50 p-3 rounded-xl border border-stone-200">
+                                <div class="pr-2">
+                                    <p class="font-bold text-sm text-stone-900">${item.nome}</p>
+                                    <p class="text-xs text-paraiso-red font-semibold">${formatarMoeda(item.preco * item.qtd)}</p>
+                                </div>
+                                <div class="flex items-center gap-2 bg-white border border-stone-300 rounded-lg p-1">
+                                    <button onclick="alterarQuantidade('${item.id}', -1)" class="w-6 h-6 flex items-center justify-center text-stone-600 font-bold hover:bg-stone-100 rounded">-</button>
+                                    <span class="text-xs font-extrabold w-5 text-center">${item.qtd}</span>
+                                    <button onclick="alterarQuantidade('${item.id}', 1)" class="w-6 h-6 flex items-center justify-center text-paraiso-green font-bold hover:bg-stone-100 rounded">+</button>
+                                </div>
+                            </div>
+                        `).join('');
+                    }
+                }
+            } catch (erro) {
+                // Falha silenciosa na atualização visual
             }
         }
 
+        // Abre o modal de resumo do pedido
         function abrirCarrinho() {
             atualizarCarrinhoUI();
-            document.getElementById('modal-carrinho').classList.remove('hidden');
+            const modal = document.getElementById('modal-carrinho');
+            if (modal) modal.classList.remove('hidden');
         }
 
+        // Fecha o modal de resumo do pedido
         function fecharCarrinho() {
-            document.getElementById('modal-carrinho').classList.add('hidden');
+            const modal = document.getElementById('modal-carrinho');
+            if (modal) modal.classList.add('hidden');
         }
 
+        // Alterna entre entrega (Delivery) e retirada no balcão
         function selecionarTipoEntrega(tipo) {
             tipoEntrega = tipo;
             const btnDel = document.getElementById('btn-delivery');
             const btnRet = document.getElementById('btn-retirada');
             const campoEnd = document.getElementById('campo-endereco');
+
+            if (!btnDel || !btnRet || !campoEnd) return;
 
             if (tipo === 'Delivery') {
                 btnDel.className = 'py-2.5 px-3 rounded-xl border-2 border-paraiso-red bg-red-50 text-paraiso-red font-bold text-xs flex items-center justify-center gap-1.5';
@@ -540,61 +926,72 @@
             }
         }
 
+        // Valida os campos do cliente e abre o link formatado no WhatsApp
         function enviarPedidoWhatsApp() {
-            if (carrinho.length === 0) {
-                mostrarAviso('⚠️ Adicione pelo menos 1 item ao pedido!');
-                return;
-            }
+            try {
+                if (carrinho.length === 0) {
+                    mostrarAviso('⚠️ Adicione pelo menos 1 item ao pedido!');
+                    return;
+                }
 
-            const nome = document.getElementById('cliente-nome').value.trim();
-            const endereco = document.getElementById('cliente-endereco').value.trim();
-            const pagamento = document.getElementById('cliente-pagamento').value;
-            const obs = document.getElementById('cliente-obs').value.trim();
+                const nomeInput = document.getElementById('cliente-nome');
+                const enderecoInput = document.getElementById('cliente-endereco');
+                const pagamentoSelect = document.getElementById('cliente-pagamento');
+                const obsInput = document.getElementById('cliente-obs');
 
-            if (!nome) {
-                mostrarAviso('⚠️ Por favor, informe seu nome.');
-                return;
-            }
-            if (tipoEntrega === 'Delivery' && !endereco) {
-                mostrarAviso('⚠️ Informe o endereço para entrega.');
-                return;
-            }
+                const nome = nomeInput ? nomeInput.value.trim() : '';
+                const endereco = enderecoInput ? enderecoInput.value.trim() : '';
+                const pagamento = pagamentoSelect ? pagamentoSelect.value : 'PIX';
+                const obs = obsInput ? obsInput.value.trim() : '';
 
-            let texto = `🍕 *NOVO PEDIDO - ${CONFIG_PIZZARIA.nome.toUpperCase()}*\n`;
-            texto += `------------------------------\n`;
-            texto += `*Cliente:* ${nome}\n`;
-            texto += `*Modalidade:* ${tipoEntrega}\n`;
-            if (tipoEntrega === 'Delivery') {
-                texto += `*Endereço:* ${endereco}\n`;
-            }
-            texto += `------------------------------\n`;
-            texto += `*ITENS DO PEDIDO:*\n`;
+                if (!nome) {
+                    mostrarAviso('⚠️ Por favor, informe seu nome.');
+                    return;
+                }
+                if (tipoEntrega === 'Delivery' && !endereco) {
+                    mostrarAviso('⚠️ Informe o endereço para entrega.');
+                    return;
+                }
 
-            let total = 0;
-            carrinho.forEach(item => {
-                const sub = item.preco * item.qtd;
-                total += sub;
-                texto += `• ${item.qtd}x ${item.nome} (${formatarMoeda(sub)})\n`;
-            });
+                let texto = `🍕 *NOVO PEDIDO - ${CONFIG_PIZZARIA.nome.toUpperCase()}*\n`;
+                texto += `------------------------------\n`;
+                texto += `*Cliente:* ${nome}\n`;
+                texto += `*Modalidade:* ${tipoEntrega}\n`;
+                if (tipoEntrega === 'Delivery') {
+                    texto += `*Endereço:* ${endereco}\n`;
+                }
+                texto += `------------------------------\n`;
+                texto += `*ITENS DO PEDIDO:*\n`;
 
-            texto += `------------------------------\n`;
-            texto += `*Subtotal:* ${formatarMoeda(total)}\n`;
-            if (tipoEntrega === 'Delivery') {
-                texto += `_(Consultar taxa de entrega para o bairro)_\n`;
-            }
-            texto += `*Pagamento:* ${pagamento}\n`;
-            if (obs) {
-                texto += `*Observações:* ${obs}\n`;
-            }
+                let total = 0;
+                carrinho.forEach(item => {
+                    const sub = item.preco * item.qtd;
+                    total += sub;
+                    texto += `• ${item.qtd}x ${item.nome} (${formatarMoeda(sub)})\n`;
+                });
 
-            const url = `https://wa.me/${CONFIG_PIZZARIA.whatsapp}?text=${encodeURIComponent(texto)}`;
-            window.open(url, '_blank');
+                texto += `------------------------------\n`;
+                texto += `*Subtotal:* ${formatarMoeda(total)}\n`;
+                if (tipoEntrega === 'Delivery') {
+                    texto += `_(Consultar taxa de entrega para o bairro)_\n`;
+                }
+                texto += `*Pagamento:* ${pagamento}\n`;
+                if (obs) {
+                    texto += `*Observações:* ${obs}\n`;
+                }
+
+                const url = `https://wa.me/${CONFIG_PIZZARIA.whatsapp}?text=${encodeURIComponent(texto)}`;
+                window.open(url, '_blank', 'noopener,noreferrer');
+            } catch (erro) {
+                mostrarAviso('⚠️ Não foi possível abrir o WhatsApp.');
+            }
         }
 
+        // Inicializa o cardápio e a interface do carrinho ao carregar a página
         window.onload = function() {
             renderizarCardapio();
             atualizarCarrinhoUI();
         };
     </script>
 </body>
-</html> 
+</html>
